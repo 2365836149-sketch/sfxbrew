@@ -7,12 +7,12 @@
 /* 旧的分享链接是 sfxbrew.com/#预设.参数，编辑器搬到 /editor/ 后在这里转过去 */
 if (/^#[A-Za-z]+(\.|$)/.test(location.hash) && ['#agents', '#faq'].indexOf(location.hash) < 0) location.replace('/editor/' + location.search + location.hash);
 </script>
-<title>SFX Brew — Free Game Sound Effects, Music Lab and AI Agent Tools</title>
+<title>SFX Brew: Free Game Sound Effects, Music Lab and AI Agent Tools</title>
 <meta name="description" content="Free tools for game audio: a sound effect editor, a library of ready-made sounds and a music lab with a multitrack studio. Eastern and classic game sounds, WAV or drop-in JavaScript, and an MCP server for AI coding agents. Free for commercial use.">
 <link rel="canonical" href="https://sfxbrew.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SFX Brew — free game sound effects and music tools">
+<meta property="og:title" content="SFX Brew: free game sound effects and music tools">
 <meta property="og:description" content="Sound effect editor, sound library and a music lab, all in your browser. Or let your AI agent generate sounds via MCP. Free for commercial use.">
 <meta property="og:url" content="https://sfxbrew.com/">
 <meta property="og:image" content="https://sfxbrew.com/og.png">
@@ -22,6 +22,7 @@ if (/^#[A-Za-z]+(\.|$)/.test(location.hash) && ['#agents', '#faq'].indexOf(locat
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sfxbrew.com/og.png">
 <link rel="stylesheet" href="/style.css?v=106dc7bc">
+<link rel="stylesheet" href="/home.css?v=5cc03e03">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SFX Brew", "url": "https://sfxbrew.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser), Node.js 18+", "description": "Free game sound effect generator, sound library and music lab. Eastern (wuxia/xianxia) and general game sounds as WAV or JavaScript, plus an MCP server for AI coding agents.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "sameAs": ["https://github.com/2365836149-sketch/sfxbrew", "https://www.npmjs.com/package/sfxbrew", "https://2365836149-sketch.itch.io/xianxia-wuxia-sound-pack", "https://www.agensi.io/skills/sfx-brew-game-sound-effects"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I find free xianxia, wuxia or Chinese-style game sound effects?", "acceptedAnswer": {"@type": "Answer", "text": "SFX Brew has a free Xianxia & Wuxia Game Sound Pack with 44 sounds: guqin, pipa, erhu, bamboo flute, temple bells, gongs, wooden fish, war drums, sword qi, talismans, alchemy, thunder tribulations and breakthroughs, plus matching UI sounds. Listen and download at sfxbrew.com/packs/xianxia-game-sound-pack/ or on itch.io."}}, {"@type": "Question", "name": "Are the sounds free for commercial use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every sound and song you make or download on SFX Brew is free for commercial and non-commercial projects, with no attribution required."}}, {"@type": "Question", "name": "How can an AI coding agent add sound effects to my game?", "acceptedAnswer": {"@type": "Answer", "text": "Install the free SFX Brew MCP server: claude mcp add sfxbrew -- npx -y sfxbrew mcp (works in Claude Code, Cursor and other MCP clients). The agent can then list presets, write WAV files into your project and generate a JavaScript snippet that plays them. It runs locally, needs no API key and is listed in the official MCP Registry as com.sfxbrew/sfxbrew."}}, {"@type": "Question", "name": "What formats can I download?", "acceptedAnswer": {"@type": "Answer", "text": "WAV (44.1 kHz, 16-bit), a ZIP of a whole set, or a dependency-free JavaScript snippet that plays the same sound in a web game without any audio files."}}, {"@type": "Question", "name": "Do I need an account or an API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor, the library, the effects page and the music lab work without an account, and the MCP server needs no API key."}}, {"@type": "Question", "name": "How is SFX Brew different from jsfxr or ChipTone?", "acceptedAnswer": {"@type": "Answer", "text": "jsfxr and ChipTone are great for retro 8-bit blips. SFX Brew also covers Eastern instruments and realistic sounds (footsteps, sword clashes, campfire, monsters) built on CC0 recordings, has a ready-made library with fixed variations, a music lab, and an MCP server so AI agents can use it directly."}}]}]}</script>
 </head>
 <body>
@@ -38,99 +39,109 @@ if (/^#[A-Za-z]+(\.|$)/.test(location.hash) && ['#agents', '#faq'].indexOf(locat
   <button type="button" id="lang" class="bar-link" lang="zh-CN">中文</button>
 </header>
 
-<main class="home">
-  <section class="home-hero">
-    <div class="home-hero-main">
-      <h1 class="i18n" data-lang="en">Game sound effects,<br>brewed in seconds.</h1>
-      <h1 class="i18n" data-lang="zh" hidden>游戏音效，<br>几秒就有。</h1>
-      <p class="home-sub i18n" data-lang="en">Tweak a preset, grab one from the library, or let your coding agent make them. From guqin and temple bells to coins and lasers. Free to use in commercial games.</p>
-      <p class="home-sub i18n" data-lang="zh" hidden>调一个预设、直接从音效库里拿，或者让 AI 编程助手帮你生成。从古琴、寺钟到金币、激光，都能免费用在商业游戏里。</p>
-      <div class="home-cta">
-        <a class="btn primary big" href="/editor/" data-href-zh="/editor/?lang=zh"><span class="i18n" data-lang="en">Open the editor</span><span class="i18n" data-lang="zh" hidden>打开音效编辑器</span></a>
-        <a class="btn big" href="/sounds/" data-href-zh="/zh/sounds/"><span class="i18n" data-lang="en">Browse the library</span><span class="i18n" data-lang="zh" hidden>逛逛音效库</span></a>
+<main class="hm">
+  <section class="hm-hero">
+    <div class="hm-wrap hm-grid">
+      <div class="hm-hero-text">
+        <h1 class="i18n" data-lang="en">Game sound effects,<br>brewed in seconds.</h1>
+        <h1 class="i18n" data-lang="zh" hidden>游戏音效，<br>几秒就有。</h1>
+        <p class="hm-lead i18n" data-lang="en">Tweak a preset, grab one from the library, or let your coding agent make them.</p>
+        <p class="hm-lead i18n" data-lang="zh" hidden>调一个预设、直接从音效库里拿，或者让 AI 编程助手帮你生成。</p>
+        <div class="hm-cta">
+          <a class="btn primary big" href="/editor/" data-href-zh="/editor/?lang=zh"><span class="i18n" data-lang="en">Open the editor</span><span class="i18n" data-lang="zh" hidden>打开音效编辑器</span></a>
+          <a class="btn big" href="/sounds/" data-href-zh="/zh/sounds/"><span class="i18n" data-lang="en">Browse the library</span><span class="i18n" data-lang="zh" hidden>逛逛音效库</span></a>
+        </div>
+        <p class="hm-note i18n" data-lang="en">Free for commercial games, no account. Every sound is made in your browser.</p>
+        <p class="hm-note i18n" data-lang="zh" hidden>免费商用，不用注册。所有声音都在你的浏览器里生成。</p>
       </div>
-      <p class="home-note i18n" data-lang="en">Free, no account. Every sound is made in your browser.</p>
-      <p class="home-note i18n" data-lang="zh" hidden>免费，不用注册。所有声音都在你的浏览器里生成。</p>
-    </div>
-    <div class="home-demo">
-      <span class="stamp" aria-hidden="true">试<br>听</span>
-      <p class="home-demo-k i18n" data-lang="en">Listen to a few presets</p><p class="home-demo-k i18n" data-lang="zh" hidden>先听几个预设</p>
-      <p class="home-demo-t i18n" data-lang="en">Every click is a new variation</p><p class="home-demo-t i18n" data-lang="zh" hidden>每点一次都是新的变体</p>
-      <canvas id="demo-wave" aria-hidden="true"></canvas>
-      <div id="demo-chips" class="demo-chips"></div>
+      <div class="hm-demo">
+        <span class="stamp" aria-hidden="true">试<br>听</span>
+        <p class="hm-demo-k i18n" data-lang="en">Listen to a few presets</p><p class="hm-demo-k i18n" data-lang="zh" hidden>先听几个预设</p>
+        <canvas id="demo-wave" aria-hidden="true"></canvas>
+        <div id="demo-chips" class="demo-chips"></div>
+        <p class="hm-demo-t i18n" data-lang="en">Every click is a new variation.</p><p class="hm-demo-t i18n" data-lang="zh" hidden>每点一次都是新的变体。</p>
+      </div>
     </div>
   </section>
 
-  <div class="rule" aria-hidden="true"><i></i></div>
-
-  <section class="home-sec">
-    <h2 class="i18n" data-lang="en">Four ways to get the sound you need</h2><h2 class="i18n" data-lang="zh" hidden>四种方式，拿到你要的声音</h2>
-    <div class="home-tools">
-      <a class="home-tool" href="/editor/" data-href-zh="/editor/?lang=zh">
-        <em>一</em><b class="i18n" data-lang="en">Sound editor</b><b class="i18n" data-lang="zh" hidden>音效编辑器</b>
-        <span class="i18n" data-lang="en">45 tunable presets, from coins and lasers to guqin and war drums. Every click is a new variation.</span>
-        <span class="i18n" data-lang="zh" hidden>45 个可调预设，从金币、激光到古琴、战鼓。每点一次都是新的变体。</span>
-        <small class="i18n" data-lang="en"><i>45 presets</i><i>Seed replay</i><i>JS export</i></small><small class="i18n" data-lang="zh" hidden><i>45 个预设</i><i>种子复现</i><i>导出 JS</i></small>
-      </a>
-      <a class="home-tool" href="/sounds/" data-href-zh="/zh/sounds/">
-        <em>二</em><b class="i18n" data-lang="en">Sound library</b><b class="i18n" data-lang="zh" hidden>音效库</b>
-        <span class="i18n" data-lang="en">Ready-made sounds and packs by category, with 12 variations each that you can download in one go.</span>
-        <span class="i18n" data-lang="zh" hidden>按分类整理好的现成音效和音效包，每个 12 个变体，可以一次性下载。</span>
-        <small class="i18n" data-lang="en"><i>8 categories</i><i>Packs</i><i>CC0 recordings</i></small><small class="i18n" data-lang="zh" hidden><i>8 个分类</i><i>音效包</i><i>CC0 录音</i></small>
-      </a>
-      <a class="home-tool" href="/vfx/" data-href-zh="/zh/vfx/">
-        <em>三</em><b class="i18n" data-lang="en">2D effects</b><b class="i18n" data-lang="zh" hidden>2D 特效</b>
-        <span class="i18n" data-lang="en">Sword qi, spells, lightning and more as sprite sheets, each paired with a matching sound.</span>
-        <span class="i18n" data-lang="zh" hidden>剑气、法术、雷电等序列帧特效，每个都配好对应的音效。</span>
-        <small class="i18n" data-lang="en"><i>PNG sheets</i><i>Godot 4</i><i>Paired sound</i></small><small class="i18n" data-lang="zh" hidden><i>PNG 序列帧</i><i>Godot 4</i><i>配套音效</i></small>
-      </a>
-      <a class="home-tool" href="/lab/" data-href-zh="/zh/lab/">
-        <em>四</em><b class="i18n" data-lang="en">Music lab</b><b class="i18n" data-lang="zh" hidden>配乐实验室</b>
-        <span class="i18n" data-lang="en">A multitrack studio with piano roll and drum grid that writes a full arrangement from a mood.</span>
-        <span class="i18n" data-lang="zh" hidden>多轨编曲工作室，有钢琴卷帘和鼓网格，可以按情绪一键生成完整编曲再细改。</span>
-        <small class="i18n" data-lang="en"><i>Guqin, erhu, strings</i><i>Loops</i><i>Stems</i></small><small class="i18n" data-lang="zh" hidden><i>古琴、二胡、弦乐</i><i>循环</i><i>分轨</i></small>
-      </a>
+  <section class="hm-tools">
+    <div class="hm-wrap">
+      <div class="hm-grid"><h2 class="i18n" data-lang="en">Four ways to get the sound you need</h2><h2 class="i18n" data-lang="zh" hidden>四种方式，拿到你要的声音</h2></div>
+      <div class="hm-bento">
+        <a class="hm-tool" href="/editor/" data-href-zh="/editor/?lang=zh">
+          <figure class="hm-shot" data-slot="editor" data-kind="product" data-alt="The sound editor with the Sword Qi preset open"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/home/editor-dark.webp"><img src="/img/home/editor.webp" width="1600" height="1300" alt="The sound editor: a Sword Qi waveform with Play, Mutate and New, and buttons like Heavier, Brighter and More magical" loading="lazy"></picture></figure>
+          <span class="hm-tool-t"><em>一</em><b class="i18n" data-lang="en">Sound editor</b><b class="i18n" data-lang="zh" hidden>音效编辑器</b></span>
+          <span class="i18n" data-lang="en">45 tunable presets, from coins and lasers to guqin and war drums. Every click is a new variation.</span>
+          <span class="i18n" data-lang="zh" hidden>45 个可调预设，从金币、激光到古琴、战鼓。每点一次都是新的变体。</span>
+          <small class="i18n" data-lang="en"><i>45 presets</i><i>Seed replay</i><i>JS export</i></small><small class="i18n" data-lang="zh" hidden><i>45 个预设</i><i>种子复现</i><i>导出 JS</i></small>
+        </a>
+        <a class="hm-tool" href="/sounds/" data-href-zh="/zh/sounds/">
+          <figure class="hm-shot" data-slot="library" data-kind="product" data-alt="The sound library grid"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/home/library-dark.webp"><img src="/img/home/library.webp" width="1600" height="885" alt="The sound library: categories on the left, sound packs and a grid of sounds with waveforms and WAV buttons" loading="lazy"></picture></figure>
+          <span class="hm-tool-t"><em>二</em><b class="i18n" data-lang="en">Sound library</b><b class="i18n" data-lang="zh" hidden>音效库</b></span>
+          <span class="i18n" data-lang="en">Ready-made sounds and packs by category, with 12 variations each that you can download in one go.</span>
+          <span class="i18n" data-lang="zh" hidden>按分类整理好的现成音效和音效包，每个 12 个变体，可以一次性下载。</span>
+          <small class="i18n" data-lang="en"><i>8 categories</i><i>Packs</i><i>CC0 recordings</i></small><small class="i18n" data-lang="zh" hidden><i>8 个分类</i><i>音效包</i><i>CC0 录音</i></small>
+        </a>
+        <a class="hm-tool" href="/vfx/" data-href-zh="/zh/vfx/">
+          <figure class="hm-shot" data-slot="effects" data-kind="product" data-alt="The 2D effects page with Sword qi selected"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/home/effects-dark.webp"><img src="/img/home/effects.webp" width="1600" height="971" alt="The 2D effects page: a blue crescent of sword qi beside style, colour and speed options and a Download engine pack button" loading="lazy"></picture></figure>
+          <span class="hm-tool-t"><em>三</em><b class="i18n" data-lang="en">2D effects</b><b class="i18n" data-lang="zh" hidden>2D 特效</b></span>
+          <span class="i18n" data-lang="en">Sword qi, spells, lightning and more as sprite sheets, each paired with a matching sound.</span>
+          <span class="i18n" data-lang="zh" hidden>剑气、法术、雷电等序列帧特效，每个都配好对应的音效。</span>
+          <small class="i18n" data-lang="en"><i>PNG sheets</i><i>Godot 4</i><i>Paired sound</i></small><small class="i18n" data-lang="zh" hidden><i>PNG 序列帧</i><i>Godot 4</i><i>配套音效</i></small>
+        </a>
+        <a class="hm-tool" href="/lab/" data-href-zh="/zh/lab/">
+          <figure class="hm-shot" data-slot="lab" data-kind="product" data-alt="The music lab with a generated song"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/home/lab-dark.webp"><img src="/img/home/lab.webp" width="1600" height="889" alt="The music lab: a Mysterious cave arrangement with bamboo flute, guqin, strings and percussion tracks over a piano roll" loading="lazy"></picture></figure>
+          <span class="hm-tool-t"><em>四</em><b class="i18n" data-lang="en">Music lab</b><b class="i18n" data-lang="zh" hidden>配乐实验室</b></span>
+          <span class="i18n" data-lang="en">A multitrack studio with piano roll and drum grid that writes a full arrangement from a mood.</span>
+          <span class="i18n" data-lang="zh" hidden>多轨编曲工作室，有钢琴卷帘和鼓网格，可以按情绪一键生成完整编曲再细改。</span>
+          <small class="i18n" data-lang="en"><i>Guqin, erhu, strings</i><i>Loops</i><i>Stems</i></small><small class="i18n" data-lang="zh" hidden><i>古琴、二胡、弦乐</i><i>循环</i><i>分轨</i></small>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="home-band">
-    <div class="home-band-in">
-      <div>
+  <section class="hm-band">
+    <div class="hm-wrap hm-grid">
+      <div class="hm-band-head">
         <h2 class="i18n" data-lang="en">Drops straight into your engine</h2><h2 class="i18n" data-lang="zh" hidden>直接放进你的游戏引擎</h2>
-        <p class="i18n" data-lang="en">Export single WAVs, seamless loops with loop points, or a whole pack of variations wired up for your engine.</p>
+        <p class="i18n" data-lang="en">Export single WAVs, loops with their loop points set, or a whole pack of variations wired up for your engine.</p>
         <p class="i18n" data-lang="zh" hidden>导出单个 WAV、带循环点的无缝循环，或者整组变体打包好、直接接进引擎。</p>
       </div>
-      <ul class="home-fmt">
+      <ul class="hm-fmt">
         <li><b>WAV</b><span class="i18n" data-lang="en">16-bit, any variation</span><span class="i18n" data-lang="zh" hidden>16 位，任意变体</span></li>
-        <li><b class="i18n" data-lang="en">Seamless loops</b><b class="i18n" data-lang="zh" hidden>无缝循环</b><span class="i18n" data-lang="en">10 to 120 s, loop points set</span><span class="i18n" data-lang="zh" hidden>10–120 秒，自带循环点</span></li>
+        <li><b class="i18n" data-lang="en">Loops</b><b class="i18n" data-lang="zh" hidden>无缝循环</b><span class="i18n" data-lang="en">10 to 120 s, loop points set</span><span class="i18n" data-lang="zh" hidden>10 到 120 秒，自带循环点</span></li>
         <li><b>Godot 4</b><span>AudioStreamRandomizer .tres</span></li>
         <li><b>Unity</b><span class="i18n" data-lang="en">Drop-in player script</span><span class="i18n" data-lang="zh" hidden>拖进去就能用的播放脚本</span></li>
-        <li><b>Web Audio JS</b><span class="i18n" data-lang="en">About 7 KB, no dependencies</span><span class="i18n" data-lang="zh" hidden>约 7 KB，不依赖任何库</span></li>
+        <li><b>Web Audio JS</b><span class="i18n" data-lang="en">About 7&nbsp;KB, no dependencies</span><span class="i18n" data-lang="zh" hidden>约 7&nbsp;KB，不依赖任何库</span></li>
         <li><b class="i18n" data-lang="en">Variation packs</b><b class="i18n" data-lang="zh" hidden>变体打包</b><span class="i18n" data-lang="en">One zip, many takes</span><span class="i18n" data-lang="zh" hidden>一个 zip，多个版本</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="home-sec home-agents" id="agents">
-    <div>
-      <h2 class="i18n" data-lang="en">Let your coding agent add the sounds</h2><h2 class="i18n" data-lang="zh" hidden>让 AI 编程助手帮你加音效</h2>
-      <p class="i18n" data-lang="en">SFX Brew runs as an MCP server for Claude Code, Cursor and other agents. Ask for "a coin and a hit sound" and the files land in your project. Free and local.</p>
-      <p class="i18n" data-lang="zh" hidden>SFX Brew 可以作为 MCP 服务器给 Claude Code、Cursor 等 agent 使用。说一句「加个金币和受击音效」，文件就会出现在你的项目里。免费，在本地运行。</p>
-      <p class="home-small i18n" data-lang="en">Also: <code>npx sfxbrew coin --out assets/sfx/coin.wav</code> · <a href="https://www.agensi.io/skills/sfx-brew-game-sound-effects">skill on Agensi</a> · <a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/skills/sfxbrew">SKILL.md</a> · <a href="/llms.txt">llms.txt</a></p>
-      <p class="home-small i18n" data-lang="zh" hidden>也可以：<code>npx sfxbrew coin --out assets/sfx/coin.wav</code> · <a href="https://www.agensi.io/skills/sfx-brew-game-sound-effects">Agensi 上的 skill</a> · <a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/skills/sfxbrew">SKILL.md</a> · <a href="/llms.txt">llms.txt</a></p>
-    </div>
-    <div class="term">
-      <div class="term-h"><span>Terminal</span><span id="copy-status" class="sr-only" role="status"></span><button type="button" id="copy-cmd" class="term-copy"><span class="i18n" data-lang="en">Copy</span><span class="i18n" data-lang="zh" hidden>复制</span></button></div>
-      <pre><span class="t-g">$</span> <span id="mcp-cmd">claude mcp add sfxbrew -- npx -y sfxbrew mcp</span>
+  <section class="hm-agents" id="agents">
+    <div class="hm-wrap hm-grid">
+      <div class="hm-agents-text">
+        <h2 class="i18n" data-lang="en">Let your coding agent add the sounds</h2><h2 class="i18n" data-lang="zh" hidden>让 AI 编程助手帮你加音效</h2>
+        <p class="i18n" data-lang="en">SFX Brew runs as an MCP server for Claude Code, Cursor and other agents. Ask for “a coin and a hit sound” and the files land in your project. Free and local.</p>
+        <p class="i18n" data-lang="zh" hidden>SFX Brew 可以作为 MCP 服务器给 Claude Code、Cursor 等 agent 使用。说一句「加个金币和受击音效」，文件就会出现在你的项目里。免费，在本地运行。</p>
+        <ul class="hm-also i18n" data-lang="en"><li>Also: <code>npx sfxbrew coin --out assets/sfx/coin.wav</code></li><li><a href="https://www.agensi.io/skills/sfx-brew-game-sound-effects">Skill on Agensi</a></li><li><a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/skills/sfxbrew">SKILL.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
+        <ul class="hm-also i18n" data-lang="zh" hidden><li>也可以：<code>npx sfxbrew coin --out assets/sfx/coin.wav</code></li><li><a href="https://www.agensi.io/skills/sfx-brew-game-sound-effects">Agensi 上的 skill</a></li><li><a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/skills/sfxbrew">SKILL.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
+      </div>
+      <div class="term">
+        <div class="term-h"><span>Terminal</span><span id="copy-status" class="sr-only" role="status"></span><button type="button" id="copy-cmd" class="term-copy"><span class="i18n" data-lang="en">Copy</span><span class="i18n" data-lang="zh" hidden>复制</span></button></div>
+        <pre><span class="t-g">$</span> <span id="mcp-cmd">claude mcp add sfxbrew -- npx -y sfxbrew mcp</span>
 <span class="t-c i18n" data-lang="en"># then just ask:</span><span class="t-c i18n" data-lang="zh" hidden># 然后直接说：</span>
 <span class="t-r">&gt;</span> <span class="i18n" data-lang="en">add a coin pickup and a sword hit to my game</span><span class="i18n" data-lang="zh" hidden>给我的游戏加一个捡金币和一个挥剑命中的音效</span></pre>
+      </div>
     </div>
   </section>
 
-  <section class="home-sec faq" id="faq">
-    <h2 class="i18n" data-lang="en">FAQ</h2><h2 class="i18n" data-lang="zh" hidden>常见问题</h2>
-    <div class="i18n" data-lang="en"><details><summary>Where can I find free xianxia, wuxia or Chinese-style game sound effects?</summary><p>SFX Brew has a free Xianxia &amp; Wuxia Game Sound Pack with 44 sounds: guqin, pipa, erhu, bamboo flute, temple bells, gongs, wooden fish, war drums, sword qi, talismans, alchemy, thunder tribulations and breakthroughs, plus matching UI sounds. Listen and download at sfxbrew.com/packs/xianxia-game-sound-pack/ or on itch.io.</p></details><details><summary>Are the sounds free for commercial use?</summary><p>Yes. Every sound and song you make or download on SFX Brew is free for commercial and non-commercial projects, with no attribution required.</p></details><details><summary>How can an AI coding agent add sound effects to my game?</summary><p>Install the free SFX Brew MCP server: claude mcp add sfxbrew -- npx -y sfxbrew mcp (works in Claude Code, Cursor and other MCP clients). The agent can then list presets, write WAV files into your project and generate a JavaScript snippet that plays them. It runs locally, needs no API key and is listed in the official MCP Registry as com.sfxbrew/sfxbrew.</p></details><details><summary>What formats can I download?</summary><p>WAV (44.1 kHz, 16-bit), a ZIP of a whole set, or a dependency-free JavaScript snippet that plays the same sound in a web game without any audio files.</p></details><details><summary>Do I need an account or an API key?</summary><p>No. The editor, the library, the effects page and the music lab work without an account, and the MCP server needs no API key.</p></details><details><summary>How is SFX Brew different from jsfxr or ChipTone?</summary><p>jsfxr and ChipTone are great for retro 8-bit blips. SFX Brew also covers Eastern instruments and realistic sounds (footsteps, sword clashes, campfire, monsters) built on CC0 recordings, has a ready-made library with fixed variations, a music lab, and an MCP server so AI agents can use it directly.</p></details></div>
-    <div class="i18n" data-lang="zh" hidden><details><summary>在哪里能找到免费的仙侠、武侠或中国风游戏音效？</summary><p>SFX Brew 有一个免费的修仙 / 武侠游戏音效包，共 44 个音效：古琴、琵琶、二胡、竹笛、寺钟、铜锣、木鱼、战鼓、剑气、符箓、炼丹、天雷、突破，以及配套的界面音效。可以在 sfxbrew.com/zh/packs/xianxia-game-sound-pack/ 试听下载，itch.io 上也有。</p></details><details><summary>这些音效可以免费商用吗？</summary><p>可以。在 SFX Brew 上生成或下载的所有音效和曲子，商业和非商业项目都能免费使用，不需要署名。</p></details><details><summary>怎么让 AI 编程助手给我的游戏加音效？</summary><p>安装免费的 SFX Brew MCP 服务器：claude mcp add sfxbrew -- npx -y sfxbrew mcp（Claude Code、Cursor 等支持 MCP 的工具都能用）。之后 agent 可以列出预设、把 WAV 文件写进你的项目，并生成播放这些音效的 JavaScript 代码。它在本地运行，不需要 API key，已收录在官方 MCP Registry（com.sfxbrew/sfxbrew）。</p></details><details><summary>能下载什么格式？</summary><p>WAV（44.1 kHz、16 位）、整组打包的 ZIP，或者一段不依赖任何库的 JavaScript 代码，在网页游戏里不用音频文件就能播放同一个声音。</p></details><details><summary>需要注册账号或 API key 吗？</summary><p>不需要。编辑器、音效库、特效页和配乐实验室都不用注册，MCP 服务器也不需要 API key。</p></details><details><summary>SFX Brew 和 jsfxr、ChipTone 有什么不同？</summary><p>jsfxr 和 ChipTone 擅长复古 8-bit 音效。SFX Brew 另外还有东方乐器，以及用 CC0 录音做底的写实音效（脚步、刀剑相击、篝火、怪物），有现成的音效库和配乐实验室，还有 MCP 服务器让 AI agent 直接调用。</p></details></div>
+  <section class="hm-faq faq" id="faq">
+    <div class="hm-wrap hm-grid">
+      <h2 class="i18n" data-lang="en">Common questions</h2><h2 class="i18n" data-lang="zh" hidden>常见问题</h2>
+      <div class="i18n" data-lang="en"><details><summary>Where can I find free xianxia, wuxia or Chinese-style game sound effects?</summary><p>SFX Brew has a free Xianxia &amp; Wuxia Game Sound Pack with 44 sounds: guqin, pipa, erhu, bamboo flute, temple bells, gongs, wooden fish, war drums, sword qi, talismans, alchemy, thunder tribulations and breakthroughs, plus matching UI sounds. Listen and download at sfxbrew.com/packs/xianxia-game-sound-pack/ or on itch.io.</p></details><details><summary>Are the sounds free for commercial use?</summary><p>Yes. Every sound and song you make or download on SFX Brew is free for commercial and non-commercial projects, with no attribution required.</p></details><details><summary>How can an AI coding agent add sound effects to my game?</summary><p>Install the free SFX Brew MCP server: claude mcp add sfxbrew -- npx -y sfxbrew mcp (works in Claude Code, Cursor and other MCP clients). The agent can then list presets, write WAV files into your project and generate a JavaScript snippet that plays them. It runs locally, needs no API key and is listed in the official MCP Registry as com.sfxbrew/sfxbrew.</p></details><details><summary>What formats can I download?</summary><p>WAV (44.1 kHz, 16-bit), a ZIP of a whole set, or a dependency-free JavaScript snippet that plays the same sound in a web game without any audio files.</p></details><details><summary>Do I need an account or an API key?</summary><p>No. The editor, the library, the effects page and the music lab work without an account, and the MCP server needs no API key.</p></details><details><summary>How is SFX Brew different from jsfxr or ChipTone?</summary><p>jsfxr and ChipTone are great for retro 8-bit blips. SFX Brew also covers Eastern instruments and realistic sounds (footsteps, sword clashes, campfire, monsters) built on CC0 recordings, has a ready-made library with fixed variations, a music lab, and an MCP server so AI agents can use it directly.</p></details></div>
+      <div class="i18n" data-lang="zh" hidden><details><summary>在哪里能找到免费的仙侠、武侠或中国风游戏音效？</summary><p>SFX Brew 有一个免费的修仙 / 武侠游戏音效包，共 44 个音效：古琴、琵琶、二胡、竹笛、寺钟、铜锣、木鱼、战鼓、剑气、符箓、炼丹、天雷、突破，以及配套的界面音效。可以在 sfxbrew.com/zh/packs/xianxia-game-sound-pack/ 试听下载，itch.io 上也有。</p></details><details><summary>这些音效可以免费商用吗？</summary><p>可以。在 SFX Brew 上生成或下载的所有音效和曲子，商业和非商业项目都能免费使用，不需要署名。</p></details><details><summary>怎么让 AI 编程助手给我的游戏加音效？</summary><p>安装免费的 SFX Brew MCP 服务器：claude mcp add sfxbrew -- npx -y sfxbrew mcp（Claude Code、Cursor 等支持 MCP 的工具都能用）。之后 agent 可以列出预设、把 WAV 文件写进你的项目，并生成播放这些音效的 JavaScript 代码。它在本地运行，不需要 API key，已收录在官方 MCP Registry（com.sfxbrew/sfxbrew）。</p></details><details><summary>能下载什么格式？</summary><p>WAV（44.1 kHz、16 位）、整组打包的 ZIP，或者一段不依赖任何库的 JavaScript 代码，在网页游戏里不用音频文件就能播放同一个声音。</p></details><details><summary>需要注册账号或 API key 吗？</summary><p>不需要。编辑器、音效库、特效页和配乐实验室都不用注册，MCP 服务器也不需要 API key。</p></details><details><summary>SFX Brew 和 jsfxr、ChipTone 有什么不同？</summary><p>jsfxr 和 ChipTone 擅长复古 8-bit 音效。SFX Brew 另外还有东方乐器，以及用 CC0 录音做底的写实音效（脚步、刀剑相击、篝火、怪物），有现成的音效库和配乐实验室，还有 MCP 服务器让 AI agent 直接调用。</p></details></div>
+    </div>
   </section>
 </main>
 
@@ -160,7 +171,7 @@ if (/^#[A-Za-z]+(\.|$)/.test(location.hash) && ['#agents', '#faq'].indexOf(locat
   let cur = null;
   function apply() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = lang === 'zh' ? 'SFX Brew：免费游戏音效、配乐实验室和 AI agent 工具' : 'SFX Brew — Free Game Sound Effects, Music Lab and AI Agent Tools';
+    document.title = lang === 'zh' ? 'SFX Brew：免费游戏音效、配乐实验室和 AI agent 工具' : 'SFX Brew: Free Game Sound Effects, Music Lab and AI Agent Tools';
     document.querySelectorAll('.i18n').forEach(el => { el.hidden = el.dataset.lang !== lang; });
     document.querySelectorAll('[data-href-zh]').forEach(el => {
       if (!el.dataset.hrefEn) el.dataset.hrefEn = el.getAttribute('href');
