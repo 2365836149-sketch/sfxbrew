@@ -5,3 +5,4 @@ node_modules/
 skills-dist/
 skills/game-audio-director/
 soundfonts/
+.hallmark/

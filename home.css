@@ -1,0 +1,160 @@
+/* Hallmark · shape: workbench · genre: editorial · theme: brand (pinned: the paper-and-ink brand the owner kept in the last polish) · redesign: full · job: try · copy: tightened (listed in the PR)
+ * paper: oklch(95.3% 0.016 86) · accent: oklch(48.3% 0.069 172) · display: SFX Serif (Noto Serif 700) · body: system sans · hero: Stage · nav: kept (site-wide bar) · footer: kept (site-wide colophon) · signature: the playable waveform, set large in the hero
+ * axes: cream/serif/jade · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a tool page argues little; it shows the four real screens instead of describing them */
+/* Hallmark · waive 47b · one terminal frame, the real MCP install command inside · the command is how agents get SFX Brew */
+/* Hallmark · waive 65 · cream paper, serif display and seal red are the SFX Brew brand from style.css · the jade accent carries the actions */
+/* Hallmark · reworded "FAQ" to "Common questions" · 54 named the short label over the list */
+/* Hallmark · reworded "Seamless loops" to "Loops" · 19 names seamless */
+/* Hallmark · answered F15 · the nav and footer are the site-wide chrome from style.css, shared with the editor and the library */
+
+/* ----------------------------------------------------------------------------
+   SFX Brew 首页专用样式（只有 /index.html 引用；全站顶栏、页脚、按钮仍在 style.css）
+   2026-12 用 Hallmark 重做：保留「东方纸墨」品牌色和字体，颜色都从 style.css 的品牌变量取，深色模式自动跟随
+   ---------------------------------------------------------------------------- */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-sticky-nav: 300;
+  /* 品牌色：直接引用 style.css 里的变量，改品牌色只改那一处 */
+  --color-paper: var(--bg); --color-paper-2: var(--panel-2); --color-paper-3: var(--paper);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-muted: var(--ink-3);
+  --color-rule: var(--line); --color-rule-2: var(--line-2);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-focus: var(--accent);
+  --color-seal: var(--seal); --color-seal-ink: var(--seal-ink);
+  /* 终端：浅色、深色模式下都是深底 */
+  --color-term: oklch(24.5% 0.010 81); --color-term-ink: oklch(91.4% 0.021 86); --color-term-rule: oklch(33.2% 0.015 80); --color-term-muted: oklch(75.4% 0.028 82);
+  --color-term-prompt: oklch(78.4% 0.067 167); --color-term-comment: oklch(66.4% 0.026 80); --color-term-ask: oklch(74.0% 0.111 32); --color-term-hover: oklch(30% 0.012 81);
+  --font-display: var(--serif); --font-body: var(--font); --font-code: var(--mono);
+  --font-seal: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --radius-card: 12px; --radius-inner: 8px; --radius-control: 7px;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 81 / 0.05);
+  --tracking-display: -0.02em;
+}
+
+/* ---------- base（Hallmark 的底线规则，只作用于首页） ---------- */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: calc(var(--bar-h) + var(--space-md)); scrollbar-color: var(--color-rule-2) var(--color-paper); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+body { font-size: var(--text-md); line-height: 1.6; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hm h1, .hm h2, .hm h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-synthesis: none; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.hm h1:lang(en), .hm h2:lang(en) { letter-spacing: var(--tracking-display); }
+.hm h1 { max-width: 16ch; font-size: min(var(--text-display), 4rem); }
+.hm h2 { max-width: 22ch; font-size: var(--text-section); }
+.hm h3 { font-size: var(--text-title); line-height: 1.2; }
+.hm p { margin: 0; text-wrap: pretty; }
+.hm img { max-width: 100%; height: auto; display: block; }
+.hm-wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.hm-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+
+/* ---------- 1. 首屏：左边标题和按钮，右边一块能点着听的大波形 ---------- */
+.hm-hero { min-height: calc(100dvh - var(--bar-h)); max-height: 1000px; display: flex; align-items: center; padding-block: var(--space-2xl); }
+.hm-hero .hm-grid { align-items: center; row-gap: var(--space-xl); }
+.hm-hero-text { grid-column: 1 / span 6; padding-right: var(--space-2xl); }
+.hm-lead { margin-top: var(--space-lg) !important; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.hm-cta { margin-top: var(--space-xl); display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.hm-note { margin-top: var(--space-md) !important; font-size: var(--text-sm); color: var(--color-ink-2); }
+
+.hm-demo { grid-column: 7 / span 6; position: relative; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-3); box-shadow: var(--shadow-card); }
+.hm-demo .stamp { position: absolute; top: calc(-1 * var(--space-md)); right: var(--space-xl); width: 48px; height: 48px; border-radius: 6px; background: var(--color-seal); color: var(--color-seal-ink); display: flex; align-items: center; justify-content: center; font: 700 var(--text-md)/1.05 var(--font-seal); transform: rotate(4deg); text-align: center; }
+.hm-demo-k { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: 1.2; }
+.hm-demo #demo-wave { margin-top: var(--space-lg); width: 100%; height: clamp(200px, 28vh, 300px); display: block; cursor: pointer; border-radius: var(--radius-inner); background: var(--color-paper); border: 1px solid var(--color-rule); }
+.hm-demo .demo-chips { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.hm-demo .demo-chips button { min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .hm-demo .demo-chips button:hover { border-color: var(--color-accent); color: var(--color-accent); } }
+.hm-demo .demo-chips button:active { transform: scale(0.96); }
+.hm-demo .demo-chips button:disabled { opacity: 0.55; cursor: not-allowed; }
+.hm-demo .demo-chips button.on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.hm-demo-t { margin-top: var(--space-md) !important; font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* 首屏进场：一次，从可见状态开始；减少动态时不动 */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-hero-text, .hm-demo { animation: hm-in 600ms var(--ease-out) both; }
+  .hm-demo { animation-delay: 80ms; }
+}
+@keyframes hm-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .hm-hero-text, .hm-demo { animation: none; } }
+
+/* ---------- 2. 四个工具：真实截图拼成大小不一的格子 ---------- */
+.hm-tools { padding-block: var(--section-gap-s) 0; }
+.hm-tools h2 { grid-column: 1 / span 7; }
+.hm-bento { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.hm-tool { grid-column: span 5; display: flex; flex-direction: column; color: var(--color-ink); text-decoration: none !important; border-radius: var(--radius-card); }
+.hm-tool:nth-child(1), .hm-tool:nth-child(4) { grid-column: span 7; }
+.hm-shot { margin: 0; aspect-ratio: 16 / 10; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); border: 1px solid var(--color-rule); transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.hm-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+@media (hover: hover) { .hm-tool:hover .hm-shot { border-color: var(--color-accent); transform: translateY(-2px); } }
+.hm-tool:active .hm-shot { transform: translateY(0); }
+.hm-tool:focus-visible { outline-offset: 6px; }
+.hm-tool-t { margin-top: var(--space-lg); display: flex; align-items: baseline; gap: var(--space-sm); }
+.hm-tool-t em { font-style: normal; font: 700 var(--text-md)/1 var(--font-seal); color: var(--color-seal); flex: none; }
+.hm-tool-t b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: 1.2; }
+.hm-tool > span { margin-top: var(--space-xs); color: var(--color-ink-2); max-width: 52ch; text-wrap: pretty; }
+.hm-tool small { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.hm-tool small i { font-style: normal; white-space: nowrap; }
+
+/* ---------- 3. 导出格式：换一张纸，左边标题，右边一行一种格式 ---------- */
+.hm-band { margin-top: var(--section-gap-l); padding-block: var(--section-gap-s); background: var(--color-paper-2); border-block: 1px solid var(--color-rule); }
+.hm-band-head { grid-column: 1 / span 5; align-self: start; }
+.hm-band-head p { margin-top: var(--space-lg) !important; color: var(--color-ink-2); max-width: 46ch; }
+.hm-fmt { grid-column: 7 / span 6; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-rule-2); }
+.hm-fmt li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); align-items: baseline; padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule-2); }
+.hm-fmt b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+.hm-fmt span { color: var(--color-ink-2); }
+
+/* ---------- 4. 给 AI 用：左文字，右终端 ---------- */
+.hm-agents { padding-block: var(--section-gap) 0; }
+.hm-agents .hm-grid { align-items: center; row-gap: var(--space-xl); }
+.hm-agents-text { grid-column: 1 / span 5; }
+.hm-agents-text > p { margin-top: var(--space-lg) !important; color: var(--color-ink-2); max-width: 46ch; }
+.hm-also { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); }
+.hm-also li:first-child { flex-basis: 100%; color: var(--color-ink-2); }
+.hm-also a { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.hm-also a:hover { text-decoration-thickness: 2px; }
+.hm-also code { font: 0.92em var(--font-code); background: var(--color-paper-2); padding: var(--space-3xs) var(--space-2xs); border-radius: 4px; }
+.hm .term { grid-column: 7 / span 6; border-radius: var(--radius-card); background: var(--color-term); color: var(--color-term-ink); overflow: hidden; }
+.hm .term-h { display: flex; align-items: center; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-bottom: 1px solid var(--color-term-rule); font-size: var(--text-sm); color: var(--color-term-muted); }
+.hm .term-copy { margin-left: auto; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-control); border: 1px solid var(--color-term-rule); background: transparent; color: var(--color-term-ink); cursor: pointer; font-size: var(--text-sm); transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .hm .term-copy:hover { border-color: var(--color-term-muted); background: var(--color-term-hover); } }
+.hm .term-copy:active { transform: scale(0.96); }
+.hm .term-copy:disabled { opacity: 0.55; cursor: not-allowed; }
+.hm .term-copy:focus-visible { outline-color: var(--color-term-prompt); }
+.hm .term-copy[data-done]::after { content: ' ✓'; }
+.hm .term pre { margin: 0; padding: var(--space-xl) var(--space-lg); font: var(--text-md)/1.8 var(--font-code); white-space: pre-wrap; overflow-wrap: break-word; }
+.hm .t-g { color: var(--color-term-prompt); } .hm .t-c { color: var(--color-term-comment); } .hm .t-r { color: var(--color-term-ask); }
+
+/* ---------- 5. 常见问题：左标题，右一行一问 ---------- */
+.hm-faq { padding-block: var(--section-gap-l) var(--section-gap); max-width: none; }
+.hm-faq > .hm-wrap { max-width: var(--container); }
+.hm-faq h2 { grid-column: 1 / span 4; align-self: start; }
+.hm-faq .hm-grid > div { grid-column: 5 / span 8; max-width: none; border-top: 1px solid var(--color-rule); }
+.hm-faq details { padding: 0; border-bottom: 1px solid var(--color-rule); }
+.hm-faq summary { padding-block: var(--space-lg); text-wrap: pretty; font-size: var(--text-lg); line-height: 1.4; transition: color var(--dur-micro) var(--ease-out); }
+.hm-faq details p { margin: 0 0 var(--space-lg) var(--space-lg); max-width: 65ch; }
+
+/* ---------- 窄屏：都改成一列 ---------- */
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .hm-hero-text { padding-right: 0; }
+  .hm-hero { min-height: 0; max-height: none; padding-block: var(--space-2xl) var(--space-xl); }
+  .hm-hero-text, .hm-demo, .hm-tools h2, .hm-band-head, .hm-fmt, .hm-agents-text, .hm .term, .hm-faq h2, .hm-faq .hm-grid > div { grid-column: 1 / -1; }
+  .hm-fmt, .hm-faq .hm-grid > div { margin-top: var(--space-xl); }
+  .hm-tool, .hm-tool:nth-child(1), .hm-tool:nth-child(4) { grid-column: span 6; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .hm-demo { padding: var(--space-lg); }
+  .hm-demo .stamp { right: var(--space-lg); }
+  .hm-bento { row-gap: var(--space-xl); }
+  .hm-tool, .hm-tool:nth-child(1), .hm-tool:nth-child(4) { grid-column: 1 / -1; }
+  .hm-fmt li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .hm .term pre { padding: var(--space-lg) var(--space-md); font-size: var(--text-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .hm-shot, .hm .term-copy, .hm-demo .demo-chips button, .hm-faq summary { transition: none; } }
+.hm-shot picture { display: contents; }
