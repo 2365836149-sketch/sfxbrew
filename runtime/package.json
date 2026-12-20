@@ -1,0 +1,12 @@
+{
+  "name": "sfxbrew-music",
+  "version": "0.1.0",
+  "description": "Adaptive game music for the web: plays SFX Brew stems as one loop, with intensity layers, bar-synced crossfades, stingers and audio unlock. Zero dependencies.",
+  "main": "sfxbrew-music.js",
+  "types": "sfxbrew-music.d.ts",
+  "files": ["sfxbrew-music.js", "sfxbrew-music.d.ts", "README.md"],
+  "keywords": ["game music", "adaptive music", "web audio", "stems", "phaser", "pixijs", "threejs", "sfxbrew"],
+  "license": "MIT",
+  "homepage": "https://sfxbrew.com/music/",
+  "repository": { "type": "git", "url": "git+https://github.com/2365836149-sketch/sfxbrew.git", "directory": "runtime" }
+}

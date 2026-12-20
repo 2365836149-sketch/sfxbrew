@@ -165,7 +165,8 @@
     try {
       const r = await call({ type: 'render', req: request(true) }, progress);
       const files = [{ name: fileBase() + '/mix.wav', data: new Uint8Array(r.wav) }]
-        .concat(r.stems.map(s => ({ name: fileBase() + '/' + s.name + '-' + s.instrument + '.wav', data: new Uint8Array(s.wav) })));
+        .concat(r.stems.map(s => ({ name: fileBase() + '/' + s.name + '-' + s.instrument + '.wav', data: new Uint8Array(s.wav) })))
+        .concat([{ name: fileBase() + '/sfxbrew-music.json', data: new TextEncoder().encode(JSON.stringify(r.manifest, null, 1) + '\n') }]);
       X.downloadBlob(X.zip(files), fileBase() + '-stems.zip');
     } catch (e) { showError(e); }
     setBusy(false);

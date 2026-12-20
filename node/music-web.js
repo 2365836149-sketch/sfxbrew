@@ -19,6 +19,7 @@ const { SoundBankLoader, BasicSoundBank } = require('spessasynth_core');
 const prompt = require('./prompt.js');
 const band = require('./band.js');
 const core = require('./sf2-core.js');
+const { musicManifest } = require('./music-manifest.js');
 
 const BASE = (self.location && new URL('/sf/', self.location.href).href) || '/sf/';
 const sliceCache = new Map();   // alias -> Promise<BasicSoundBank>
@@ -97,7 +98,10 @@ async function render(req, post) {
     wav: r.wav, seconds: r.seconds, seed: plan.seed, bars: plan.bars, tempo: Math.round(60 / plan.beat), meter: plan.meter, beat: plan.beat,
     style: mood || 'vlogChill', opt: { tempo: opt.tempo, meter: opt.meter, groove: opt.groove, scale: opt.scale, instruments: opt.instruments },
     tracks: plan.tracks.map(t => ({ name: t.name, instrument: t.instrument, notes: t.notes })),
-    stems: r.stems ? r.stems.map(s => ({ name: s.name, instrument: s.instrument, wav: s.wav })) : null
+    stems: r.stems ? r.stems.map(s => ({ name: s.name, instrument: s.instrument, wav: s.wav })) : null,
+    /* 分轨 ZIP 里的 sfxbrew-music.json；文件名和 musicpage.js 打包时一致：<声部>-<乐器>.wav */
+    manifest: r.stems ? musicManifest({ style: mood || 'vlogChill', seed: plan.seed, beat: plan.beat, meter: plan.meter, bars: plan.bars, seconds: r.seconds, prompt: req.prompt },
+      r.stems.map(s => ({ name: s.name, instrument: s.instrument, file: s.name + '-' + s.instrument + '.wav' })), 'mix.wav') : null
   };
 }
 

@@ -216,11 +216,18 @@ async function main() {
       const r = cmd === 'music' ? await lib.renderMusic(name, Object.assign(musicOpts(o), { seed: base == null ? null : base + i }))
         : await lib.renderStinger(name);
       const item = { file: lib.writeFile(file, r.bytes), seconds: +r.seconds.toFixed(2), seed: r.seed };
-      if (typeof o.stems === 'string' && r.stems) item.stems = r.stems.map(st => lib.writeFile(path.join(o.stems, (count > 1 ? 'p' + (i + 1) + '-' : '') + st.name + '.wav'), st.bytes));
+      if (typeof o.stems === 'string' && r.stems) {
+        /* 分轨 + sfxbrew-music.json（运行时 runtime/sfxbrew-music.js 读它，按强度叠层、按小节切曲） */
+        const pre = count > 1 ? 'p' + (i + 1) + '-' : '';
+        item.stems = r.stems.map(st => lib.writeFile(path.join(o.stems, pre + st.name + '.wav'), st.bytes));
+        const man = require('./music-manifest.js').musicManifest({ style: r.style, seed: r.seed, beat: r.beat, meter: r.meter, bars: r.bars, seconds: r.seconds, prompt: o.prompt },
+          r.stems.map(st => ({ name: st.name, instrument: st.instrument, file: pre + st.name + '.wav' })));
+        item.manifest = lib.writeFile(path.join(o.stems, pre + 'sfxbrew-music.json'), Buffer.from(JSON.stringify(man, null, 1) + '\n'));
+      }
       results.push(item);
     }
     if (o.json) { console.log(JSON.stringify(results, null, 2)); return; }
-    results.forEach(r => console.log(r.file + '  (' + r.seconds + ' s' + (r.seed != null ? ', seed ' + r.seed : '') + ')' + (r.stems ? '\n  stems: ' + r.stems.map(f => path.relative('.', f)).join(', ') : '')));
+    results.forEach(r => console.log(r.file + '  (' + r.seconds + ' s' + (r.seed != null ? ', seed ' + r.seed : '') + ')' + (r.stems ? '\n  stems: ' + r.stems.map(f => path.relative('.', f)).join(', ') + '\n  manifest for runtime/sfxbrew-music.js: ' + path.relative('.', r.manifest) : '')));
     return;
   }
 

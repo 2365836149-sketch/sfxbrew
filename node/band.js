@@ -596,6 +596,8 @@ async function renderBand(styleOrOpts, opt) {
     sampleRate: rendered.sampleRate,
     seed: plan.seed,
     bars: plan.bars,
+    beat: plan.beat,
+    meter: plan.meter,
     tracks: plan.tracks,
     stems: rendered.stems
   };
