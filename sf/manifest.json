@@ -1,0 +1,575 @@
+{
+ "source": "MuseScore MS Basic.sf3 (MIT)",
+ "sha256": "5ea2375e8bd7d8e71def1036978c1621e85b66934169b6a2744b27b9b3c2d99c",
+ "license": "LICENSE.md",
+ "instruments": {
+  "piano": {
+   "file": "piano.sf3",
+   "bytes": 9181818,
+   "preset": "Grand Piano",
+   "program": 0,
+   "drums": false,
+   "group": "keys"
+  },
+  "brightPiano": {
+   "file": "brightPiano.sf3",
+   "bytes": 9133752,
+   "preset": "Bright Grand Piano",
+   "program": 1,
+   "drums": false,
+   "group": "keys"
+  },
+  "epiano": {
+   "file": "epiano.sf3",
+   "bytes": 110014,
+   "preset": "Tine Electric Piano",
+   "program": 4,
+   "drums": false,
+   "group": "keys"
+  },
+  "fmEpiano": {
+   "file": "fmEpiano.sf3",
+   "bytes": 49268,
+   "preset": "FM Electric Piano",
+   "program": 5,
+   "drums": false,
+   "group": "keys"
+  },
+  "harpsichord": {
+   "file": "harpsichord.sf3",
+   "bytes": 169936,
+   "preset": "Harpsichord",
+   "program": 6,
+   "drums": false,
+   "group": "keys"
+  },
+  "celesta": {
+   "file": "celesta.sf3",
+   "bytes": 45222,
+   "preset": "Celesta",
+   "program": 8,
+   "drums": false,
+   "group": "mallets"
+  },
+  "glockenspiel": {
+   "file": "glockenspiel.sf3",
+   "bytes": 65016,
+   "preset": "Glockenspiel",
+   "program": 9,
+   "drums": false,
+   "group": "mallets"
+  },
+  "musicBox": {
+   "file": "musicBox.sf3",
+   "bytes": 25822,
+   "preset": "Music Box",
+   "program": 10,
+   "drums": false,
+   "group": "mallets"
+  },
+  "vibraphone": {
+   "file": "vibraphone.sf3",
+   "bytes": 62388,
+   "preset": "Vibraphone",
+   "program": 11,
+   "drums": false,
+   "group": "mallets"
+  },
+  "marimba": {
+   "file": "marimba.sf3",
+   "bytes": 76582,
+   "preset": "Marimba",
+   "program": 12,
+   "drums": false,
+   "group": "mallets"
+  },
+  "xylophone": {
+   "file": "xylophone.sf3",
+   "bytes": 106560,
+   "preset": "Xylophone",
+   "program": 13,
+   "drums": false,
+   "group": "mallets"
+  },
+  "tubularBells": {
+   "file": "tubularBells.sf3",
+   "bytes": 14364,
+   "preset": "Tubular Bells",
+   "program": 14,
+   "drums": false,
+   "group": "mallets"
+  },
+  "dulcimer": {
+   "file": "dulcimer.sf3",
+   "bytes": 91570,
+   "preset": "Dulcimer",
+   "program": 15,
+   "drums": false,
+   "group": "mallets"
+  },
+  "organ": {
+   "file": "organ.sf3",
+   "bytes": 357002,
+   "preset": "Church Organ",
+   "program": 19,
+   "drums": false,
+   "group": "keys"
+  },
+  "accordion": {
+   "file": "accordion.sf3",
+   "bytes": 157714,
+   "preset": "Accordion",
+   "program": 21,
+   "drums": false,
+   "group": "keys"
+  },
+  "nylon": {
+   "file": "nylon.sf3",
+   "bytes": 140250,
+   "preset": "Nylon String Guitar",
+   "program": 24,
+   "drums": false,
+   "group": "guitars"
+  },
+  "steel": {
+   "file": "steel.sf3",
+   "bytes": 189120,
+   "preset": "Steel String Guitar",
+   "program": 25,
+   "drums": false,
+   "group": "guitars"
+  },
+  "jazzGuitar": {
+   "file": "jazzGuitar.sf3",
+   "bytes": 107430,
+   "preset": "Jazz Guitar",
+   "program": 26,
+   "drums": false,
+   "group": "guitars"
+  },
+  "cleanGuitar": {
+   "file": "cleanGuitar.sf3",
+   "bytes": 92218,
+   "preset": "Clean Guitar",
+   "program": 27,
+   "drums": false,
+   "group": "guitars"
+  },
+  "overdriveGuitar": {
+   "file": "overdriveGuitar.sf3",
+   "bytes": 308812,
+   "preset": "Overdrive Guitar",
+   "program": 29,
+   "drums": false,
+   "group": "guitars"
+  },
+  "distortionGuitar": {
+   "file": "distortionGuitar.sf3",
+   "bytes": 277246,
+   "preset": "Distortion Guitar",
+   "program": 30,
+   "drums": false,
+   "group": "guitars"
+  },
+  "acousticBass": {
+   "file": "acousticBass.sf3",
+   "bytes": 90262,
+   "preset": "Acoustic Bass",
+   "program": 32,
+   "drums": false,
+   "group": "bass"
+  },
+  "fingerBass": {
+   "file": "fingerBass.sf3",
+   "bytes": 114144,
+   "preset": "Fingered Bass",
+   "program": 33,
+   "drums": false,
+   "group": "bass"
+  },
+  "slapBass": {
+   "file": "slapBass.sf3",
+   "bytes": 199852,
+   "preset": "Slap Bass",
+   "program": 36,
+   "drums": false,
+   "group": "bass"
+  },
+  "synthBass": {
+   "file": "synthBass.sf3",
+   "bytes": 79960,
+   "preset": "Synth Bass 1",
+   "program": 38,
+   "drums": false,
+   "group": "bass"
+  },
+  "violin": {
+   "file": "violin.sf3",
+   "bytes": 206802,
+   "preset": "Violin",
+   "program": 40,
+   "drums": false,
+   "group": "strings"
+  },
+  "viola": {
+   "file": "viola.sf3",
+   "bytes": 229038,
+   "preset": "Viola",
+   "program": 41,
+   "drums": false,
+   "group": "strings"
+  },
+  "cello": {
+   "file": "cello.sf3",
+   "bytes": 202560,
+   "preset": "Cello",
+   "program": 42,
+   "drums": false,
+   "group": "strings"
+  },
+  "contrabass": {
+   "file": "contrabass.sf3",
+   "bytes": 264554,
+   "preset": "Contrabass",
+   "program": 43,
+   "drums": false,
+   "group": "bass"
+  },
+  "pizzicato": {
+   "file": "pizzicato.sf3",
+   "bytes": 5351522,
+   "preset": "Strings Pizzicato",
+   "program": 45,
+   "drums": false,
+   "group": "strings"
+  },
+  "harp": {
+   "file": "harp.sf3",
+   "bytes": 100130,
+   "preset": "Harp",
+   "program": 46,
+   "drums": false,
+   "group": "guitars"
+  },
+  "timpani": {
+   "file": "timpani.sf3",
+   "bytes": 80310,
+   "preset": "Timpani",
+   "program": 47,
+   "drums": false,
+   "group": "drums"
+  },
+  "strings": {
+   "file": "strings.sf3",
+   "bytes": 14502638,
+   "preset": "Strings Fast",
+   "program": 48,
+   "drums": false,
+   "group": "strings"
+  },
+  "slowStrings": {
+   "file": "slowStrings.sf3",
+   "bytes": 11757622,
+   "preset": "Strings Slow",
+   "program": 49,
+   "drums": false,
+   "group": "strings"
+  },
+  "synthStrings": {
+   "file": "synthStrings.sf3",
+   "bytes": 235056,
+   "preset": "Synth Strings 1",
+   "program": 50,
+   "drums": false,
+   "group": "strings"
+  },
+  "choir": {
+   "file": "choir.sf3",
+   "bytes": 648874,
+   "preset": "Choir Aahs",
+   "program": 52,
+   "drums": false,
+   "group": "synth"
+  },
+  "trumpet": {
+   "file": "trumpet.sf3",
+   "bytes": 45086,
+   "preset": "Trumpet",
+   "program": 56,
+   "drums": false,
+   "group": "brass"
+  },
+  "trombone": {
+   "file": "trombone.sf3",
+   "bytes": 83324,
+   "preset": "Trombone",
+   "program": 57,
+   "drums": false,
+   "group": "brass"
+  },
+  "tuba": {
+   "file": "tuba.sf3",
+   "bytes": 43086,
+   "preset": "Tuba",
+   "program": 58,
+   "drums": false,
+   "group": "brass"
+  },
+  "horn": {
+   "file": "horn.sf3",
+   "bytes": 191926,
+   "preset": "French Horns",
+   "program": 60,
+   "drums": false,
+   "group": "brass"
+  },
+  "brass": {
+   "file": "brass.sf3",
+   "bytes": 351884,
+   "preset": "Brass Section",
+   "program": 61,
+   "drums": false,
+   "group": "brass"
+  },
+  "altoSax": {
+   "file": "altoSax.sf3",
+   "bytes": 153882,
+   "preset": "Alto Sax",
+   "program": 65,
+   "drums": false,
+   "group": "winds"
+  },
+  "tenorSax": {
+   "file": "tenorSax.sf3",
+   "bytes": 316800,
+   "preset": "Tenor Sax",
+   "program": 66,
+   "drums": false,
+   "group": "winds"
+  },
+  "oboe": {
+   "file": "oboe.sf3",
+   "bytes": 68504,
+   "preset": "Oboe",
+   "program": 68,
+   "drums": false,
+   "group": "winds"
+  },
+  "clarinet": {
+   "file": "clarinet.sf3",
+   "bytes": 71146,
+   "preset": "Clarinet",
+   "program": 71,
+   "drums": false,
+   "group": "winds"
+  },
+  "flute": {
+   "file": "flute.sf3",
+   "bytes": 92650,
+   "preset": "Flute",
+   "program": 73,
+   "drums": false,
+   "group": "winds"
+  },
+  "panFlute": {
+   "file": "panFlute.sf3",
+   "bytes": 61548,
+   "preset": "Pan Flute",
+   "program": 75,
+   "drums": false,
+   "group": "winds"
+  },
+  "shakuhachi": {
+   "file": "shakuhachi.sf3",
+   "bytes": 16642,
+   "preset": "Shakuhachi",
+   "program": 77,
+   "drums": false,
+   "group": "winds"
+  },
+  "ocarina": {
+   "file": "ocarina.sf3",
+   "bytes": 52840,
+   "preset": "Ocarina",
+   "program": 79,
+   "drums": false,
+   "group": "winds"
+  },
+  "squareLead": {
+   "file": "squareLead.sf3",
+   "bytes": 40980,
+   "preset": "Square Lead",
+   "program": 80,
+   "drums": false,
+   "group": "synth"
+  },
+  "sawLead": {
+   "file": "sawLead.sf3",
+   "bytes": 39706,
+   "preset": "Saw Lead",
+   "program": 81,
+   "drums": false,
+   "group": "synth"
+  },
+  "newAgePad": {
+   "file": "newAgePad.sf3",
+   "bytes": 260692,
+   "preset": "Fantasia",
+   "program": 88,
+   "drums": false,
+   "group": "synth"
+  },
+  "warmPad": {
+   "file": "warmPad.sf3",
+   "bytes": 2341800,
+   "preset": "Warm Pad",
+   "program": 89,
+   "drums": false,
+   "group": "synth"
+  },
+  "polysynth": {
+   "file": "polysynth.sf3",
+   "bytes": 234906,
+   "preset": "Polysynth",
+   "program": 90,
+   "drums": false,
+   "group": "synth"
+  },
+  "choirPad": {
+   "file": "choirPad.sf3",
+   "bytes": 116394,
+   "preset": "Space Voice",
+   "program": 91,
+   "drums": false,
+   "group": "synth"
+  },
+  "sitar": {
+   "file": "sitar.sf3",
+   "bytes": 63706,
+   "preset": "Sitar",
+   "program": 104,
+   "drums": false,
+   "group": "guitars"
+  },
+  "banjo": {
+   "file": "banjo.sf3",
+   "bytes": 89932,
+   "preset": "Banjo",
+   "program": 105,
+   "drums": false,
+   "group": "guitars"
+  },
+  "shamisen": {
+   "file": "shamisen.sf3",
+   "bytes": 39968,
+   "preset": "Shamisen",
+   "program": 106,
+   "drums": false,
+   "group": "guitars"
+  },
+  "koto": {
+   "file": "koto.sf3",
+   "bytes": 18212,
+   "preset": "Koto",
+   "program": 107,
+   "drums": false,
+   "group": "guitars"
+  },
+  "kalimba": {
+   "file": "kalimba.sf3",
+   "bytes": 37614,
+   "preset": "Kalimba",
+   "program": 108,
+   "drums": false,
+   "group": "mallets"
+  },
+  "bagpipe": {
+   "file": "bagpipe.sf3",
+   "bytes": 96954,
+   "preset": "Bagpipe",
+   "program": 109,
+   "drums": false,
+   "group": "winds"
+  },
+  "fiddle": {
+   "file": "fiddle.sf3",
+   "bytes": 206786,
+   "preset": "Fiddle",
+   "program": 110,
+   "drums": false,
+   "group": "strings"
+  },
+  "shanai": {
+   "file": "shanai.sf3",
+   "bytes": 26248,
+   "preset": "Shenai",
+   "program": 111,
+   "drums": false,
+   "group": "winds"
+  },
+  "taiko": {
+   "file": "taiko.sf3",
+   "bytes": 10228,
+   "preset": "Taiko Drum",
+   "program": 116,
+   "drums": false,
+   "group": "drums"
+  },
+  "melodicTom": {
+   "file": "melodicTom.sf3",
+   "bytes": 11462,
+   "preset": "Melodic Tom",
+   "program": 117,
+   "drums": false,
+   "group": "drums"
+  },
+  "synthDrum": {
+   "file": "synthDrum.sf3",
+   "bytes": 19216,
+   "preset": "Synth Drum",
+   "program": 118,
+   "drums": false,
+   "group": "drums"
+  },
+  "standardKit": {
+   "file": "standardKit.sf3",
+   "bytes": 796838,
+   "preset": "Standard",
+   "program": 0,
+   "drums": true,
+   "group": "drums"
+  },
+  "roomKit": {
+   "file": "roomKit.sf3",
+   "bytes": 798392,
+   "preset": "Room",
+   "program": 8,
+   "drums": true,
+   "group": "drums"
+  },
+  "powerKit": {
+   "file": "powerKit.sf3",
+   "bytes": 809640,
+   "preset": "Power",
+   "program": 16,
+   "drums": true,
+   "group": "drums"
+  },
+  "electronicKit": {
+   "file": "electronicKit.sf3",
+   "bytes": 750468,
+   "preset": "Electronic",
+   "program": 24,
+   "drums": true,
+   "group": "drums"
+  },
+  "kit808": {
+   "file": "kit808.sf3",
+   "bytes": 799824,
+   "preset": "TR-808",
+   "program": 25,
+   "drums": true,
+   "group": "drums"
+  }
+ }
+}

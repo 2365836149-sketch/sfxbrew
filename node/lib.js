@@ -122,12 +122,7 @@ function musicEngine(mood, opt) {
 /** 一段配乐：渲染一首完整曲子，尾巴折回开头，得到无缝循环的双声道 WAV */
 async function renderMusic(mood, opt) {
   opt = opt || {};
-  if (opt.prompt) {
-    const compiled = promptCompiler.compilePrompt(opt.prompt);
-    const mergedInst = Object.assign({}, compiled.instruments || {}, opt.instruments || {});
-    opt = Object.assign({}, compiled, opt, Object.keys(mergedInst).length ? { instruments: mergedInst } : {});
-    if (!mood && compiled.preset) mood = compiled.preset;
-  }
+  if (opt.prompt) ({ mood, opt } = promptCompiler.applyPrompt(mood, opt));
   if (!opt.tracks && !opt.groove && !opt.scale && !opt.chords && !opt.prompt && !MUSIC_META[mood]) throw new Error('Unknown mood "' + mood + '". Available: ' + Object.keys(MUSIC_META).join(', '));
   if (musicEngine(mood, opt) === 'band') {
     const r = await band.renderBand(mood || 'vlogChill', opt);

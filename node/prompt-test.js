@@ -48,3 +48,10 @@ assert.strictEqual(lib.musicEngine('random', {}), 'band');
 assert.strictEqual(lib.musicEngine(undefined, { groove: 'waltz' }), 'band');
 assert.strictEqual(lib.musicEngine('wuxiaHero', { stems: true, tempo: 120 }), 'band');
 assert.rejects(lib.renderMusic('calm', { stems: true }), /synth engine/).then(() => console.log('prompt-test ok'));
+
+/* applyPrompt：CLI、MCP 和网页共用；显式参数优先，乐器按声部合并 */
+const ap = require('./prompt.js').applyPrompt;
+assert.deepStrictEqual(ap(undefined, { prompt: 'wuxia, flute', instruments: { drums: null }, seed: 3 }),
+  { mood: 'wuxiaHero', opt: { prompt: 'wuxia, flute', instruments: { melody: 'flute', drums: null }, seed: 3 } });
+assert.strictEqual(ap('lofi', { prompt: 'wuxia' }).mood, 'lofi', 'an explicit style wins over the prompt');
+assert.strictEqual(ap('lofi', { prompt: '120 bpm', tempo: 90 }).opt.tempo, 90, 'explicit tempo wins');

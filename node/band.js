@@ -361,7 +361,7 @@ async function composeBand(styleId, opt) {
       phraseA2 = await neural.sampleNeuralPhrase4(progA, root, scaleArr, meter, groove, rMel, nOpt);
       phraseB = await neural.sampleNeuralPhrase4(progB, root, scaleArr, meter, groove, rMel, nOpt);
     } catch (e) {
-      if (!composeBand._warned) { composeBand._warned = true; process.stderr.write('sfxbrew: neural melody unavailable, using rule melody (' + e.message + ')\n'); }
+      if (!composeBand._warned) { composeBand._warned = true; const msg = 'sfxbrew: neural melody unavailable, using rule melody (' + e.message + ')'; if (typeof process !== 'undefined' && process.stderr) process.stderr.write(msg + '\n'); else console.warn(msg); }
       phraseA1 = null;
     }
   }

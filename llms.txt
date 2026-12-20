@@ -9,6 +9,7 @@
 - Make or tweak a sound in the browser: https://sfxbrew.com/editor/
 - Let an AI coding agent add sound effects to a game: the MCP server below
 - Procedural game music, Eastern (guqin, pipa, erhu, pentatonic) and Western (8-bit, guitars, drum kit): https://sfxbrew.com/lab/
+- Game music from a text description (English or Chinese), played by 71 sampled SoundFont instruments in the browser, with loop WAV, stems and MIDI downloads: https://sfxbrew.com/music/ (Chinese: /zh/music/). Same piece from the CLI: `npx sfxbrew music --prompt "..." --seed n`
 - Free 2D game effects (sword qi, spell, hit, lightning, talisman, breakthrough, explosion, looping aura) with matching sounds, as a pack for Godot 4, Unity, Phaser, PixiJS or GameMaker: https://sfxbrew.com/vfx/
 
 ## Use it from an AI coding agent

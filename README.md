@@ -138,10 +138,13 @@ Background music is composed and rendered locally too: one full piece per seed (
 npx sfxbrew music list                                  # moods and stingers
 npx sfxbrew music medieval --count 3 --out music/town.wav
 npx sfxbrew music primitive --seed 7 --out music/stone-age.wav
+npx sfxbrew music --prompt "wuxia sword duel, koto and flute" --seed 3 --stems music/stems
 npx sfxbrew stinger guiltChild --out music/guilt-child.wav
 ```
 
 Moods: `calm`, `battle`, `mystery`, `sad` (Eastern), `primitive` (bone flute, hummed drone, log drums, sticks, shaker), `tribal` (clay ocarina, bamboo flute, plucked zither, frame drum), `medieval` (dorian fiddle and shawm, lute, bagpipe drone, tambourine), and Western ones with seven-note melodies and V–I harmony: `chiptune` and `chipBoss` (8-bit square leads, fast arpeggios, triangle bass, noise drums), `adventure` (violins, nylon guitar, strings, light kit), `action` (distorted guitar, power chords, electric bass, drum kit), `acoustic` (nylon and steel-string guitars, flute, brushes), plus orchestral ones on CC0 recordings from VSCO 2 CE: `fantasy` (flute, oboe, horn, harp, strings, timpani), `epic` (horns, trumpets, brass stabs, cello spiccato, timpani), `piano` (solo upright piano over strings), `pastoral` (clarinet, oboe, flute, harp). Stingers: `victory`, `defeat`, `battleStart`, `treasure`, `breakthrough`, and three quiet 2-3 s ones for dark moments: `guiltCannibal`, `guiltChild`, `grief`, plus 8-bit `chipWin` and `chipLose` and an orchestral `fanfare`. MCP tool: `generate_music`.
+
+SoundFont styles (`lofi`, `synthwave`, `jrpg`, `dungeon`, `guochao`, `wuxiaHero`, `tavern`, `noir` and more, see `music list`) are played by 71 sampled instruments from the MuseScore MS Basic SoundFont (MIT; downloaded once, 51 MB, on first use). They take `--prompt` (English or Chinese), `--tempo`, `--instruments melody=koto,drums=none`, `--groove`, `--scale` and `--stems <dir>`. The same thing runs in the browser at [sfxbrew.com/music/](https://sfxbrew.com/music/): the same prompt and seed give the same WAV, byte for byte.
 
 ## Sound packs
 

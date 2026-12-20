@@ -19,6 +19,7 @@ Usage:
                                          Unity script, web JS, README (add --loop for loops)
   sfxbrew music list                     list music moods and stingers
   sfxbrew music <mood> [options]         compose and render a seamless music loop (stereo WAV)
+  sfxbrew music --prompt "<text>"        describe the music in English or Chinese (SoundFont band)
   sfxbrew stinger <name> [--out f.wav]   render a short musical stinger (victory, guilt ...)
   sfxbrew process <files|folders...>     clean up ANY audio for a game: loudness, trim, slice,
                                          loop, rename, convert, audio sprite (see below)
@@ -39,6 +40,14 @@ Options:
                        stream, caveDrip, thunder, chime, drum, monsterGrowl). WAV carries a loop point
   --js <file.js>       also write a drop-in JavaScript file that plays the sound(s)
   --json               machine-readable output (paths, seeds, patches)
+
+Music options (sfxbrew music):
+  --prompt "<text>"    e.g. "wuxia sword duel, koto and flute" or "治愈系，钢琴，不要鼓"
+  --tempo <bpm>        40-200 (every mood);  --meter 3|4
+  --instruments <list> SoundFont styles only: melody=koto,counter=flute,drums=none
+  --groove <name>      boombap, fourOnFloor, waltz, march, trap, bossa, ambient
+  --scale <name>       major, minor, penta, pentaMinor, dorian, phrygian, blues, harmonicMinor, miyako
+  --stems <dir>        also write one WAV per track (SoundFont styles)
 
 Process options (wav/mp3/ogg/flac in; WAV out needs nothing, MP3/OGG out need ffmpeg):
   --out <dir>          output folder (default ./processed); inputs are never overwritten
@@ -74,6 +83,7 @@ Examples:
   npx sfxbrew pack swordQi --count 8 --out assets/sfx
   npx sfxbrew pack campfire --loop 20 --out assets/sfx
   npx sfxbrew music medieval --count 3 --out music/town.wav   # three different town pieces
+  npx sfxbrew music --prompt "jrpg overworld, flute and harp" --seed 7 --stems music/stems
   npx sfxbrew stinger guiltChild --out music/guilt-child.wav
   npx sfxbrew process raw/footsteps.wav --slice --trim --lufs -20 --limit --name step --out assets/sfx
   npx sfxbrew process downloads/ --lufs -18 --limit --format ogg --out assets/sfx
@@ -95,6 +105,20 @@ function args(argv) {
     } else o._.push(a);
   }
   return o;
+}
+
+/* sfxbrew music 的参数 -> lib.renderMusic 的 opt（和 MCP generate_music 同名同义） */
+function musicOpts(o) {
+  const str = k => typeof o[k] === 'string' ? o[k] : undefined;
+  const opt = { prompt: str('prompt'), groove: str('groove'), scale: str('scale'), volume: o.volume != null ? parseFloat(o.volume) : null };
+  if (str('tempo')) opt.tempo = Math.max(40, Math.min(200, parseFloat(o.tempo)));
+  if (str('meter')) opt.meter = parseInt(o.meter, 10) === 3 ? 3 : 4;
+  if (str('instruments')) {
+    opt.instruments = {};
+    o.instruments.split(',').forEach(kv => { const [k, v] = kv.split('=').map(x => x.trim()); if (k) opt.instruments[k] = !v || v === 'none' || v === 'null' ? null : v; });
+  }
+  if (o.stems) opt.stems = true;
+  return opt;
 }
 
 async function main() {
@@ -144,8 +168,8 @@ async function main() {
 
   if (cmd === 'vfx') {
     const V = require('../vfx.js');
-    const name = o._[1];
-    if (!name || name === 'list') {
+    const name = o._[1] || (cmd === 'music' && o.prompt ? null : undefined);
+    if (name === undefined || name === 'list') {
       console.log('\nEffects (sfxbrew vfx <effect>)');
       V.LIST.forEach(k => console.log('  ' + k.padEnd(13) + V.EFFECTS[k].label + '  (' + V.EFFECTS[k].patch.frames + ' frames' + (V.EFFECTS[k].patch.loop ? ', loop' : '') + ')'));
       console.log('\nYour own effect: sfxbrew vfx my-effect.json   (layers: sfxbrew vfx layers)');
@@ -177,8 +201,8 @@ async function main() {
   }
 
   if (cmd === 'music' || cmd === 'stinger') {
-    const name = o._[1];
-    if (!name || name === 'list') {
+    const name = o._[1] || (cmd === 'music' && o.prompt ? null : undefined);
+    if (name === undefined || name === 'list') {
       console.log('\nMusic moods (sfxbrew music <mood>)');
       Object.entries(lib.MUSIC_META).forEach(([k, d]) => console.log('  ' + k.padEnd(14) + d));
       console.log('\nStingers (sfxbrew stinger <name>)');
@@ -186,15 +210,17 @@ async function main() {
       return;
     }
     const count = Math.max(1, Math.min(20, parseInt(o.count || '1', 10)));
-    const out = o.out || name + '.wav', base = o.seed != null ? parseInt(o.seed, 10) : null, results = [];
+    const out = o.out || (name || 'music') + '.wav', base = o.seed != null ? parseInt(o.seed, 10) : null, results = [];
     for (let i = 0; i < count; i++) {
       const file = count === 1 ? out : out.replace(/(\.wav)?$/i, '-' + String(i + 1).padStart(2, '0') + '.wav');
-      const r = cmd === 'music' ? await lib.renderMusic(name, { seed: base == null ? null : base + i, volume: o.volume != null ? parseFloat(o.volume) : null })
+      const r = cmd === 'music' ? await lib.renderMusic(name, Object.assign(musicOpts(o), { seed: base == null ? null : base + i }))
         : await lib.renderStinger(name);
-      results.push({ file: lib.writeFile(file, r.bytes), seconds: +r.seconds.toFixed(2), seed: r.seed });
+      const item = { file: lib.writeFile(file, r.bytes), seconds: +r.seconds.toFixed(2), seed: r.seed };
+      if (typeof o.stems === 'string' && r.stems) item.stems = r.stems.map(st => lib.writeFile(path.join(o.stems, (count > 1 ? 'p' + (i + 1) + '-' : '') + st.name + '.wav'), st.bytes));
+      results.push(item);
     }
     if (o.json) { console.log(JSON.stringify(results, null, 2)); return; }
-    results.forEach(r => console.log(r.file + '  (' + r.seconds + ' s' + (r.seed != null ? ', seed ' + r.seed + ', seamless loop' : '') + ')'));
+    results.forEach(r => console.log(r.file + '  (' + r.seconds + ' s' + (r.seed != null ? ', seed ' + r.seed : '') + ')' + (r.stems ? '\n  stems: ' + r.stems.map(f => path.relative('.', f)).join(', ') : '')));
     return;
   }
 
