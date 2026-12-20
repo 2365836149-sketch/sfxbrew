@@ -163,8 +163,8 @@ server.registerTool('generate_music', {
     arc: z.enum(['steady', 'build', 'drop', 'wave']).optional().describe('Dynamic energy curve across sections: steady (even), build (gradual rise), drop (punchy start + breakdown), wave (gentle rise and fall)'),
     intensity: z.array(z.number().min(0.2).max(1)).optional().describe('Custom energy level (0.2-1.0) per section, e.g. [0.7, 0.85, 0.65, 0.92]'),
     hook_only: z.boolean().optional().describe('Start directly at the chorus/hook (8 bars, ideal for 15-30s short videos)'),
-    tempo: z.number().min(40).max(200).optional().describe('Custom BPM tempo'),
-    meter: z.union([z.literal(3), z.literal(4)]).optional().describe('Time signature beats per bar (3 or 4)'),
+    tempo: z.number().min(40).max(200).optional().describe('Custom BPM tempo (works with every mood)'),
+    meter: z.union([z.literal(3), z.literal(4)]).optional().describe('Time signature beats per bar (3 or 4; works with every mood)'),
     stems_dir: z.string().optional().describe('Directory to write individual track stem WAVs (melody.wav, pad.wav, accomp.wav, bass.wav, drums.wav) when using SoundFont moods or tracks'),
     tracks: z.array(z.record(z.string(), z.any())).optional().describe('Custom multi-track MIDI note array for SoundFont rendering')
   },

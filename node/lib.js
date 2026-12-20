@@ -97,6 +97,28 @@ const STINGER_META = {
   fanfare: 'Orchestral: trumpet call over a timpani roll, landing on a full brass chord with a cymbal. Victory, royal entrance, quest complete.'
 };
 
+/* moods rendered by music.js (synth patches), not by the SoundFont band engine */
+const CLASSIC_MOODS = new Set(Object.keys(MUSIC_META).filter(k => !band.STYLES[k] && k !== 'random'));
+/* options only the SoundFont band engine understands */
+const BAND_ONLY_OPTS = ['prompt', 'instruments', 'stems', 'groove', 'scale', 'chordMood', 'chords', 'structure', 'arc', 'intensity', 'hookOnly'];
+
+/** which engine renders this request: 'band' (SoundFont) or 'synth' (music.js).
+    老的合成器风格（calm、battle、epic……）只能由 music.js 渲染：以前带上 tempo / instruments / stems
+    就会被送进 band.js，而 band 不认识这些风格名，悄悄换成了 lofi。现在 tempo / meter 交给 music.js，
+    SoundFont 专属参数直接报错说明，不再静默换曲风。 */
+function musicEngine(mood, opt) {
+  opt = opt || {};
+  if (opt.tracks) return 'band';
+  if (CLASSIC_MOODS.has(mood)) {
+    const bandOnly = BAND_ONLY_OPTS.filter(k => opt[k] != null && opt[k] !== false);
+    if (bandOnly.length) throw new Error('Mood "' + mood + '" uses the built-in synth engine, which does not support ' + bandOnly.join(', ') +
+      '. Use a SoundFont style instead (' + Object.keys(band.STYLES).join(', ') + ', random), or leave out mood and describe the music with prompt.');
+    return 'synth';
+  }
+  if (band.STYLES[mood] || mood === 'random' || opt.instruments || opt.stems || opt.groove || opt.scale || opt.tempo || opt.chordMood || opt.chords || opt.structure || opt.prompt || opt.hookOnly) return 'band';
+  return 'synth';
+}
+
 /** 一段配乐：渲染一首完整曲子，尾巴折回开头，得到无缝循环的双声道 WAV */
 async function renderMusic(mood, opt) {
   opt = opt || {};
@@ -107,13 +129,13 @@ async function renderMusic(mood, opt) {
     if (!mood && compiled.preset) mood = compiled.preset;
   }
   if (!opt.tracks && !opt.groove && !opt.scale && !opt.chords && !opt.prompt && !MUSIC_META[mood]) throw new Error('Unknown mood "' + mood + '". Available: ' + Object.keys(MUSIC_META).join(', '));
-  if (band.STYLES[mood] || mood === 'random' || opt.tracks || opt.instruments || opt.stems || opt.groove || opt.scale || opt.tempo || opt.chordMood || opt.chords || opt.structure || opt.prompt || opt.hookOnly) {
+  if (musicEngine(mood, opt) === 'band') {
     const r = await band.renderBand(mood || 'vlogChill', opt);
     return { bytes: r.bytes, seconds: r.seconds, seed: r.seed, bars: r.bars, stems: r.stems, tracks: r.tracks };
   }
   loadAudio();
   const seed = opt.seed == null ? newSeed() : opt.seed;
-  const r = await MUSIC.renderLoop({ preset: mood, seed }, { sampleRate: opt.sampleRate || 44100, volume: opt.volume });
+  const r = await MUSIC.renderLoop({ preset: mood, seed, tempo: opt.tempo, meter: opt.meter }, { sampleRate: opt.sampleRate || 44100, volume: opt.volume });
   /* every mood lands at about the same loudness (-18 dBFS RMS) so a game can switch between them without riding the fader */
   if (opt.volume == null) levelTo(r.channels, -18);
   return { bytes: encodeWavStereo(r.channels, r.sampleRate, { loop: true }).bytes, seconds: r.seconds, seed, bars: r.bars };
@@ -400,4 +422,4 @@ function writeFile(file, bytes) {
   return path.resolve(file);
 }
 
-module.exports = { MUSIC_META, STINGER_META, renderMusic, renderStinger, PRESETS, CATALOG, META, PATCH_DOC, LOOPABLE: EXPORT.LOOPABLE, listPresets, generate, validatePatch, renderWav, renderLoop, exportPack, jsCode, editorLink, writeFile, SITE_URL };
+module.exports = { MUSIC_META, STINGER_META, renderMusic, musicEngine, renderStinger, PRESETS, CATALOG, META, PATCH_DOC, LOOPABLE: EXPORT.LOOPABLE, listPresets, generate, validatePatch, renderWav, renderLoop, exportPack, jsCode, editorLink, writeFile, SITE_URL };
