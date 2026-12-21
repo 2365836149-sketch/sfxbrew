@@ -587,6 +587,9 @@ async function renderBand(styleOrOpts, opt) {
   const rendered = await sf2.renderTracks(plan.tracks, {
     duration: plan.duration,
     tailSeconds: opt.tracks ? 1.5 : 0.05,
+    /* 编好的曲子：尾巴折回开头成无缝循环，响度对齐 -18 dBFS（和老引擎一致，游戏里切曲不用调音量） */
+    loop: !tracks,
+    level: tracks || opt.volume != null ? null : -18,
     stems: !!opt.stems,
     sampleRate: opt.sampleRate || 44100
   });

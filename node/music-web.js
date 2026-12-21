@@ -6,8 +6,9 @@
    切片里的采样和 MS Basic.sf3 完全相同，所以同一句提示词 + 同 seed，网页和命令行渲染出一样的声音。
 
    消息协议（主线程 → Worker）：
-     { id, type: 'render', req: { style, prompt, seed, tempo, meter, instruments, groove, scale, stems, structure, hookOnly } }
-     { id, type: 'preview', instrument, notes? }   试听一个乐器（短乐句）
+     { id, type: 'render', req: { style, prompt, seed, tempo, meter, instruments, groove, scale, stems, structure, hookOnly, lite } }
+     { id, type: 'preview', instrument, lite }   试听一个乐器（短乐句）
+   lite = true：大乐器用 /sf/lite/ 轻量版（手机省流量），声音和命令行略有不同。
    Worker → 主线程：
      { id, type: 'progress', stage: 'compose'|'load'|'render'|'stems', done, total }
      { id, type: 'done', wav, stems?, tracks, seconds, seed, bars, tempo, meter, style }   （wav/stems 是 ArrayBuffer，转移所有权）
@@ -22,7 +23,7 @@ const core = require('./sf2-core.js');
 const { musicManifest } = require('./music-manifest.js');
 
 const BASE = (self.location && new URL('/sf/', self.location.href).href) || '/sf/';
-const sliceCache = new Map();   // alias -> Promise<BasicSoundBank>
+const sliceCache = new Map();   // file -> Promise<BasicSoundBank>
 let manifestP = null;
 
 function manifest() {
@@ -31,14 +32,17 @@ function manifest() {
 }
 
 /* 下载一个切片，流式汇报字节进度 */
-async function fetchSlice(alias, onBytes) {
-  if (!sliceCache.has(alias)) {
-    sliceCache.set(alias, (async () => {
-      const m = await manifest();
-      const info = m.instruments[alias];
-      if (!info) throw new Error('Unknown instrument "' + alias + '"');
-      const res = await fetch(BASE + info.file);
-      if (!res.ok) throw new Error(info.file + ' HTTP ' + res.status);
+/* 轻量版（lite）只有大乐器才有，其余用完整切片 */
+const pick = (info, lite) => lite && info.lite ? info.lite : info;
+async function fetchSlice(alias, lite, onBytes) {
+  const m = await manifest();
+  const info = m.instruments[alias];
+  if (!info) throw new Error('Unknown instrument "' + alias + '"');
+  const file = pick(info, lite).file;
+  if (!sliceCache.has(file)) {
+    sliceCache.set(file, (async () => {
+      const res = await fetch(BASE + file);
+      if (!res.ok) throw new Error(file + ' HTTP ' + res.status);
       let buf;
       if (res.body && res.body.getReader) {
         const reader = res.body.getReader(), parts = [];
@@ -58,22 +62,23 @@ async function fetchSlice(alias, onBytes) {
       }
       await BasicSoundBank.ready;
       return SoundBankLoader.fromArrayBuffer(buf.buffer);
-    })().catch(e => { sliceCache.delete(alias); throw e; }));
+    })().catch(e => { sliceCache.delete(file); throw e; }));
   }
-  return sliceCache.get(alias);
+  return sliceCache.get(file);
 }
 
 /* 曲子用到的乐器（null = 关掉的声部）都下载好，合并成一个音色库 */
-async function bankFor(aliases, post) {
+async function bankFor(aliases, post, lite) {
   const m = await manifest();
   const list = [...new Set(aliases.filter(a => a && typeof a === 'string'))];
   const unknown = list.filter(a => !m.instruments[a]);
   if (unknown.length) throw new Error('Unknown instrument: ' + unknown.join(', '));
-  const total = list.reduce((s, a) => s + m.instruments[a].bytes, 0), got = {};
+  const size = a => pick(m.instruments[a], lite).bytes;
+  const total = list.reduce((s, a) => s + size(a), 0), got = {};
   const tick = () => post({ type: 'progress', stage: 'load', done: Object.values(got).reduce((s, n) => s + n, 0), total });
-  list.forEach(a => { if (sliceCache.has(a)) got[a] = m.instruments[a].bytes; });
+  list.forEach(a => { if (sliceCache.has(pick(m.instruments[a], lite).file)) got[a] = size(a); });
   tick();
-  const banks = await Promise.all(list.map(a => fetchSlice(a, (al, n) => { got[al] = n; tick(); })));
+  const banks = await Promise.all(list.map(a => fetchSlice(a, lite, (al, n) => { got[al] = n; tick(); })));
   return BasicSoundBank.mergeSoundBanks(...banks);
 }
 
@@ -88,10 +93,10 @@ async function render(req, post) {
   if (mood && mood !== 'random' && !band.STYLES[mood]) throw new Error('Unknown style "' + mood + '"');
   post({ type: 'progress', stage: 'compose', done: 0, total: 1 });
   const plan = await band.composeBand(mood || 'vlogChill', opt);
-  const bank = await bankFor(plan.tracks.map(t => t.instrument), post);
+  const bank = await bankFor(plan.tracks.map(t => t.instrument), post, !!req.lite);
   post({ type: 'progress', stage: 'render', done: 0, total: 1 });
   const r = await core.renderTracksWithBank(plan.tracks, {
-    duration: plan.duration, tailSeconds: 0.05, stems: !!req.stems, sampleRate: 44100,
+    duration: plan.duration, tailSeconds: 0.05, loop: true, level: -18, stems: !!req.stems, sampleRate: 44100,
     onStem: (i, n) => post({ type: 'progress', stage: 'stems', done: i, total: n })
   }, bank);
   return {
@@ -106,10 +111,10 @@ async function render(req, post) {
 }
 
 /* 试听：一个乐器弹一小段上行琶音（鼓组弹一小节节奏） */
-async function preview(alias) {
+async function preview(alias, lite) {
   const m = await manifest(), info = m.instruments[alias];
   if (!info) throw new Error('Unknown instrument "' + alias + '"');
-  const bank = await bankFor([alias], () => {});
+  const bank = await bankFor([alias], () => {}, lite);
   const b = 0.22;
   const notes = info.drums
     ? [36, 42, 38, 42, 36, 36, 38, 46].map((midi, i) => ({ time: i * b, dur: b, midi, vel: 0.8 }))
@@ -126,7 +131,7 @@ self.onmessage = async e => {
       const r = await render(e.data.req || {}, post);
       post(Object.assign({ type: 'done' }, r), [r.wav].concat(r.stems ? r.stems.map(s => s.wav) : []));
     } else if (type === 'preview') {
-      const r = await preview(e.data.instrument);
+      const r = await preview(e.data.instrument, !!e.data.lite);
       post({ type: 'done', wav: r.wav, seconds: r.seconds }, [r.wav]);
     } else if (type === 'styles') {
       const styles = {};

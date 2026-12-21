@@ -182,8 +182,8 @@ async function renderSinglePass(tracks, opts, bank) {
     synth.process(L, R, pos, n);
   }
 
-  // 柔和母带限幅（soft-knee limiter），防止高潮/鼓点瞬态炸耳削波
-  for (let i = 0; i < totalSamples; i++) {
+  // 柔和母带限幅（soft-knee limiter），防止高潮/鼓点瞬态炸耳削波；循环模式下先折尾巴、对齐响度，再统一过
+  if (!(opts && opts.noLimit)) for (let i = 0; i < totalSamples; i++) {
     for (const buf of [L, R]) {
       const x = buf[i], a = Math.abs(x);
       if (a > 0.72) buf[i] = Math.sign(x) * (0.72 + 0.22 * Math.tanh((a - 0.72) / 0.22));
@@ -193,9 +193,74 @@ async function renderSinglePass(tracks, opts, bank) {
   return { channels: [L, R], sampleRate: sr, seconds: durSec };
 }
 
-/** 渲染多轨（mix + 可选分轨），返回 Float32 声道和 WAV ArrayBuffer；opts.stems = true 时附带每轨 */
+/* 尾巴折回：循环长度之后的混响和余音加回开头，循环点处听不出接缝 */
+function foldTail(channels, n) {
+  return channels.map(d => {
+    const o = d.slice(0, n);
+    for (let i = n; i < d.length; i++) o[(i - n) % n] += d[i];
+    return o;
+  });
+}
+function rmsOf(channels) {
+  let s = 0, n = 0;
+  channels.forEach(d => { for (let i = 0; i < d.length; i++) s += d[i] * d[i]; n += d.length; });
+  return Math.sqrt(s / Math.max(1, n));
+}
+/* 乘增益，超过 0.8 圆滑压住（和老引擎 lib.levelTo 同一条曲线） */
+function applyGain(channels, g, knee) {
+  channels.forEach(d => { for (let i = 0; i < d.length; i++) { const x = d[i] * g, a = Math.abs(x); d[i] = !knee || a < 0.8 ? x : Math.sign(x) * (0.8 + 0.18 * Math.tanh((a - 0.8) / 0.18)); } });
+}
+/** 16 位双声道 WAV；loop = true 时带 smpl 循环点（整段），游戏引擎和采样器会自动循环 */
+function encodeWav(channels, sr, loop) {
+  const L = channels[0], R = channels[1] || channels[0], n = L.length, data = n * 4, smpl = loop ? 68 : 0;
+  const buf = new ArrayBuffer(44 + data + smpl), v = new DataView(buf);
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + data + smpl, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, data, true);
+  const q = x => Math.round(Math.max(-1, Math.min(1, x)) * 0x7fff);
+  for (let i = 0, o = 44; i < n; i++, o += 4) { v.setInt16(o, q(L[i]), true); v.setInt16(o + 2, q(R[i]), true); }
+  if (loop) {
+    const o = 44 + data;
+    str(o, 'smpl'); v.setUint32(o + 4, 60, true); v.setUint32(o + 16, Math.round(1e9 / sr), true); v.setUint32(o + 20, 60, true);
+    v.setUint32(o + 36, 1, true); v.setUint32(o + 52, 0, true); v.setUint32(o + 56, 0, true); v.setUint32(o + 60, n - 1, true);
+  }
+  return buf;
+}
+
+/**
+ * 渲染多轨（mix + 可选分轨），返回 Float32 声道和 WAV ArrayBuffer；opts.stems = true 时附带每轨。
+ * opts.loop = true（配乐循环）：多渲染 opts.loopTail 秒（默认 4）再折回开头，长度正好是 opts.duration；
+ * opts.level = -18 之类：整首对齐到这个 dBFS RMS（和老引擎各风格一样响）。分轨乘同一个增益、不单独限幅，
+ * 所以把分轨加起来就是混音（混音另外过一道 0.8 以上的软限幅）。
+ */
 async function renderTracksWithBank(tracks, opts, bank) {
   opts = opts || {};
+  if (!opts.loop) return renderPlain(tracks, opts, bank);
+  const sr = opts.sampleRate || 44100, n = Math.round((opts.duration || 0) * sr);
+  if (!n) throw new Error('loop rendering needs opts.duration');
+  const long = Object.assign({}, opts, { duration: opts.duration + (opts.loopTail == null ? 4 : opts.loopTail), noLimit: true });
+  const raw = await renderSinglePass(tracks, long, bank);
+  const mix = foldTail(raw.channels, n);
+  const g = opts.level != null ? Math.pow(10, opts.level / 20) / Math.max(1e-6, rmsOf(mix)) : 1;
+  const result = { gain: g, seconds: n / sr, sampleRate: sr };
+  if (opts.stems) {
+    result.stems = [];
+    for (let i = 0; i < tracks.length; i++) {
+      const tr = tracks[i];
+      if (opts.onStem) opts.onStem(i, tracks.length);
+      const st = foldTail((await renderSinglePass([tr], long, bank)).channels, n);
+      applyGain(st, g, false);
+      result.stems.push({ name: tr.name || ('track-' + (i + 1)), instrument: tr.instrument, wav: encodeWav(st, sr, true) });
+    }
+  }
+  applyGain(mix, g, true);
+  result.channels = mix;
+  result.wav = encodeWav(mix, sr, true);
+  return result;
+}
+
+async function renderPlain(tracks, opts, bank) {
   const mix = await renderSinglePass(tracks, opts, bank);
   const result = { wav: audioToWav(mix.channels, mix.sampleRate), channels: mix.channels, seconds: mix.seconds, sampleRate: mix.sampleRate };
   if (opts.stems) {
@@ -210,4 +275,4 @@ async function renderTracksWithBank(tracks, opts, bank) {
   return result;
 }
 
-module.exports = { ALIASES, findPreset, resolveInstrument, renderSinglePass, renderTracksWithBank };
+module.exports = { ALIASES, findPreset, resolveInstrument, renderSinglePass, renderTracksWithBank, foldTail, encodeWav };
