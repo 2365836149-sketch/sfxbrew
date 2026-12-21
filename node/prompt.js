@@ -148,4 +148,16 @@ function compilePrompt(promptText) {
   return out;
 }
 
-module.exports = { compilePrompt, SCENE_RULES };
+/** 把 opt.prompt 编译结果并进参数：显式参数优先，乐器按角色合并；没给 mood 时用提示词匹配到的风格。
+    CLI、MCP 和官网 /music/ 都走这一个函数，保证同一句话 + 同 seed 得到同一首曲子。 */
+function applyPrompt(mood, opt) {
+  opt = opt || {};
+  if (!opt.prompt) return { mood, opt };
+  const compiled = compilePrompt(opt.prompt);
+  const mergedInst = Object.assign({}, compiled.instruments || {}, opt.instruments || {});
+  const merged = Object.assign({}, compiled, opt, Object.keys(mergedInst).length ? { instruments: mergedInst } : {});
+  delete merged.preset;
+  return { mood: mood || compiled.preset, opt: merged };
+}
+
+module.exports = { compilePrompt, applyPrompt, SCENE_RULES };

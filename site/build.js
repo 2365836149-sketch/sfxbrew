@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const lib = require('../node/lib.js');
+const band = require('../node/band.js');
 const { SOUNDS, PACKS, UI, MUSIC, STUDIO, CAT_COPY, TEXTSFX } = require('./data.js');
 const CAT = require('../catalog.js');
 const ENGINE = require('../engine.js')({});
@@ -92,7 +93,7 @@ const packUrl = (lang, slug) => PREFIX[lang] + 'packs/' + slug + '/';
 /* ---------------- 全站顶栏（音效库和实验室都用这一份） ---------------- */
 function siteBar(lang, active, altPath) {
   const u = UI[lang];
-  const tabs = [[editorUrl(lang), u.navEditor, 'editor'], [PREFIX[lang] + 'sounds/', u.navLibrary, 'library'], [vfxUrl(lang), u.navVfx, 'vfx'], [PREFIX[lang] + 'lab/', u.navLab, 'lab']]
+  const tabs = [[editorUrl(lang), u.navEditor, 'editor'], [PREFIX[lang] + 'sounds/', u.navLibrary, 'library'], [vfxUrl(lang), u.navVfx, 'vfx'], [PREFIX[lang] + 'music/', u.navMusic, 'music'], [PREFIX[lang] + 'lab/', u.navLab, 'lab']]
     .map(([href, label, key]) => '<a href="' + href + '"' + (key === active ? ' class="on" aria-current="page"' : '') + '>' + esc(label) + '</a>').join('');
   return `<header class="bar">
   <a class="bar-brand" href="${introUrl(lang)}"><img src="/favicon.svg" alt=""><span>SFX Brew</span></a>
@@ -226,6 +227,7 @@ function llmsTxt() {
 - Make or tweak a sound in the browser: https://sfxbrew.com/editor/
 - Let an AI coding agent add sound effects to a game: the MCP server below
 - Procedural game music, Eastern (guqin, pipa, erhu, pentatonic) and Western (8-bit, guitars, drum kit): https://sfxbrew.com/lab/
+- Game music from a text description (English or Chinese), played by 71 sampled SoundFont instruments in the browser, with loop WAV, stems and MIDI downloads: https://sfxbrew.com/music/ (Chinese: /zh/music/). Same piece from the CLI: \`npx sfxbrew music --prompt "..." --seed n\`
 - Free 2D game effects (sword qi, spell, hit, lightning, talisman, breakthrough, explosion, looping aura) with matching sounds, as a pack for Godot 4, Unity, Phaser, PixiJS or GameMaker: https://sfxbrew.com/vfx/
 
 ## Use it from an AI coding agent
@@ -441,7 +443,7 @@ function labNav(lang, active) {
     ? '<span class="lab-tab on" aria-current="page">' : (href ? '<a class="lab-tab" href="' + href + '">' : '<span class="lab-tab off" aria-disabled="true">')) +
     esc(label) + (badge ? ' <i>' + esc(badge) + '</i>' : '') + (key !== active && href ? '</a>' : '</span>');
   return '<nav class="lab-nav" aria-label="' + esc(UI[lang].navLab) + '">' +
-    tab('studio', PREFIX[lang] + 'lab/', st.expStudio) + tab('music', null, st.expTextShort, st.soon) + '</nav>';
+    tab('studio', PREFIX[lang] + 'lab/', st.expStudio) + tab('music', PREFIX[lang] + 'music/', st.expTextShort) + '</nav>';
 }
 
 /* ---------------- 配乐页 = 编曲工作室（满屏工具，说明文字在下面） ---------------- */
@@ -686,15 +688,113 @@ ${analyticsTag()}
   return { file: PREFIX[lang].slice(1) + 'vfx/index.html', html };
 }
 
-/* 旧地址 /music/ 搬到 /lab/：留一个跳转页（canonical 指向新地址） */
-function musicRedirect(lang) {
-  const to = PREFIX[lang] + 'lab/';
-  return { file: PREFIX[lang].slice(1) + 'music/index.html', html: `<!doctype html>
-<html lang="${HTML_LANG[lang]}"><head><meta charset="utf-8"><title>SFX Brew Lab</title>
-<link rel="canonical" href="${SITE + to}"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
-</head><body><a href="${to}">${to}</a></body></html>
-` };
+/* ---------------- 文字作曲 / SoundFont 配乐（/music/）：全部在浏览器 Worker 里渲染 ---------------- */
+const musicUrl = lang => PREFIX[lang] + 'music/';
+const MUSICPAGE = {
+  en: { title: 'Free Game Music Generator: Describe It, Download WAV, Stems and MIDI | SFX Brew', metaDesc: 'Type what your game scene sounds like and get a full arrangement played by 71 real sampled instruments, rendered in your browser. Download the loop WAV, per-instrument stems and MIDI. Free for commercial use, no sign-up.',
+    h: 'Game music from a sentence', sub: 'Describe the scene, pick a style, or both. The arrangement is composed and played by sampled instruments right in your browser, so nothing is uploaded and the same seed always gives the same piece.',
+    ph: 'e.g. rainy night detective, slow, piano and sax, no drums', gen: 'Compose', again: 'New take', styleH: 'Style', auto: 'From description', random: 'Surprise me',
+    tempo: 'Tempo', tempoAuto: 'auto', seed: 'Seed', loop: 'Loop', tracksH: 'Instruments in this piece', off: 'off',
+    roles: { melody: 'Melody', counter: 'Counter melody', pad: 'Pad', accomp: 'Accompaniment', bass: 'Bass', drums: 'Drums' },
+    dlWav: 'Download WAV', dlStems: 'Stems (.zip)', dlMidi: 'MIDI', stemsNote: 'Stems are one WAV per instrument, rendered to the same length, so you can rebalance them or fade layers in and out in your game.',
+    cmdH: 'Same piece from the command line or an AI agent', copy: 'Copy', copied: 'Copied', cmdNote: 'Needs sfxbrew 0.5 or later. The first run downloads the 51 MB SoundFont once.',
+    galleryH: 'Instrument library', gallerySub: 'Click to hear any instrument. Sizes are what your browser downloads the first time; after that they are cached.',
+    groups: { keys: 'Keys', mallets: 'Mallets and bells', guitars: 'Plucked', bass: 'Bass', strings: 'Strings', winds: 'Winds', brass: 'Brass', synth: 'Synth and choir', drums: 'Drums and percussion' },
+    stage: { compose: 'Composing', load: 'Loading instruments', render: 'Playing it through', stems: 'Rendering stems' },
+    meta: '{style} · {tempo} BPM · {sec} s · seed {seed}', error: 'Something went wrong: ', mobileNote: 'Tip: on phones, Strings and Piano are big downloads (9 to 15 MB).',
+    license: 'Music you make here is yours to use in commercial and non-commercial games, no attribution required. Instruments come from the MuseScore MS Basic SoundFont (MIT license, copyright notice in /sf/LICENSE.md).',
+    lab: 'Want to edit notes by hand? Open the Music Lab', styles: { lofi: 'Lo-fi', synthwave: 'Synthwave', jrpg: 'JRPG town waltz', dungeon: 'Dungeon march', guochao: 'Guochao', bossanova: 'Bossa nova', cyberpunk: 'Cyberpunk combat', tavern: 'Tavern', noir: 'Noir jazz', ambientSpace: 'Space ambient', tropical: 'Tropical', wuxiaHero: 'Wuxia hero', vlogChill: 'Cozy daily', techReview: 'Tech promo', funnyMeme: 'Comedy', suspenseTalk: 'Suspense', casualPuzzle: 'Casual puzzle', gachaLobby: 'Gacha lobby' } },
+  zh: { title: '免费游戏配乐生成器：一句话写曲，下载 WAV、分轨和 MIDI | SFX Brew', metaDesc: '用一句话描述游戏场景，生成完整编曲，由 71 种真实采样乐器在你的浏览器里演奏。可下载循环 WAV、分轨和 MIDI。可免费商用，不用注册。',
+    h: '一句话写游戏配乐', sub: '描述场景、选一个风格，或者两样都给。编曲和演奏都在你的浏览器里完成，不上传任何东西；同一个种子永远得到同一首曲子。',
+    ph: '比如：雨夜侦探，慢一点，钢琴和萨克斯，不要鼓', gen: '作曲', again: '换一首', styleH: '风格', auto: '按描述', random: '随机来一首',
+    tempo: '速度', tempoAuto: '自动', seed: '种子', loop: '循环', tracksH: '这首曲子的乐器', off: '关闭',
+    roles: { melody: '主旋律', counter: '副旋律', pad: '铺底', accomp: '伴奏', bass: '贝斯', drums: '鼓' },
+    dlWav: '下载 WAV', dlStems: '分轨（.zip）', dlMidi: 'MIDI', stemsNote: '分轨是每个乐器一个 WAV，长度相同，可以在游戏里单独调音量，或者让某一层淡入淡出。',
+    cmdH: '用命令行或 AI 助手生成同一首', copy: '复制', copied: '已复制', cmdNote: '需要 sfxbrew 0.5 及以上。第一次运行会下载一次 51 MB 的音色库。',
+    galleryH: '乐器库', gallerySub: '点一下就能试听。大小是浏览器第一次要下载的量，之后会缓存。',
+    groups: { keys: '键盘', mallets: '敲击与钟琴', guitars: '弹拨', bass: '贝斯', strings: '弦乐', winds: '木管与民族吹管', brass: '铜管', synth: '合成器与合唱', drums: '鼓组与打击乐' },
+    stage: { compose: '正在编曲', load: '正在加载乐器', render: '正在演奏', stems: '正在渲染分轨' },
+    meta: '{style} · {tempo} BPM · {sec} 秒 · 种子 {seed}', error: '出错了：', mobileNote: '提示：手机上弦乐和钢琴比较大（9 到 15 MB）。',
+    license: '在这里生成的音乐可以免费用于商业和非商业游戏，无需署名。乐器来自 MuseScore 的 MS Basic 音色库（MIT 许可，版权声明见 /sf/LICENSE.md）。',
+    lab: '想手动改音符？打开配乐实验室', styles: { lofi: 'Lo-fi', synthwave: '合成器浪潮', jrpg: 'JRPG 城镇圆舞曲', dungeon: '地牢进行曲', guochao: '国潮', bossanova: '巴萨诺瓦', cyberpunk: '赛博战斗', tavern: '酒馆', noir: '黑色爵士', ambientSpace: '太空氛围', tropical: '热带', wuxiaHero: '武侠江湖', vlogChill: '治愈日常', techReview: '科技宣传', funnyMeme: '搞笑', suspenseTalk: '悬疑', casualPuzzle: '休闲消除', gachaLobby: '抽卡大厅' } }
+};
+const SF_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'sf', 'manifest.json'), 'utf8'));
+const INST_NAMES = require('./instruments.js');
+function musicPage(lang) {
+  const t = MUSICPAGE[lang], u = UI[lang];
+  const urlPath = musicUrl(lang), altPath = musicUrl(other(lang));
+  const styles = Object.keys(band.STYLES);
+  const insts = {};
+  Object.entries(SF_MANIFEST.instruments).forEach(([k, v]) => { insts[k] = { kb: Math.round(v.bytes / 1024), group: v.group, drums: v.drums, program: v.program, name: (INST_NAMES[k] || {})[lang] || k }; });
+  const data = { lang, i18n: { meta: t.meta, copied: t.copied, stage: t.stage, error: t.error, roles: t.roles, off: t.off, tempoAuto: t.tempoAuto }, styles: t.styles, groups: t.groups, insts, worker: stampAssets('src="/musicworker.js"').slice(5, -1) };
+  const chip = (v, label) => `<button type="button" class="vx-opt" data-style="${v}" aria-pressed="false">${esc(label)}</button>`;
+  const gallery = Object.keys(t.groups).map(g => `<div class="mu-grp"><h3>${esc(t.groups[g])}</h3><div class="mu-insts">` +
+    Object.entries(insts).filter(([, v]) => v.group === g).map(([k, v]) => `<button type="button" class="mu-inst" data-inst="${k}">${PLAY_SVG}<span>${esc(v.name)}</span><i>${v.kb >= 1024 ? (v.kb / 1024).toFixed(1) + ' MB' : v.kb + ' KB'}</i></button>`).join('') + '</div></div>').join('');
+  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SFX Brew ' + t.h, url: SITE + urlPath, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: t.metaDesc, inLanguage: HTML_LANG[lang] };
+  const html = `<!doctype html>
+<html lang="${HTML_LANG[lang]}">
+<head>
+${headTags(lang, { title: t.title, description: t.metaDesc, urlPath, altPath })}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${jsonForHtml(ld)}</script>
+</head>
+<body>
+${siteBar(lang, 'music', altPath)}
+<main class="vx mu">
+  <div class="vx-head"><h1>${esc(t.h)}</h1><p class="ts-sub">${esc(t.sub)}</p></div>
+  <form id="mu-form" class="mu-form" autocomplete="off">
+    <label class="sr-only" for="mu-prompt">${esc(t.h)}</label>
+    <textarea id="mu-prompt" rows="2" maxlength="300" placeholder="${esc(t.ph)}"></textarea>
+    <button type="submit" id="mu-go" class="btn primary big">${PLAY_SVG}${esc(t.gen)}</button>
+  </form>
+  <div class="vx-row"><span class="vx-lbl">${esc(t.styleH)}</span><div class="vx-opts" id="mu-styles">${chip('', t.auto)}${styles.map(s => chip(s, t.styles[s] || s)).join('')}${chip('random', t.random)}</div></div>
+  <div class="vx-body">
+    <div class="vx-stage mu-stage">
+      <div id="mu-progress" class="mu-progress" hidden><div class="mu-bar"><i id="mu-bar-fill"></i></div><span id="mu-stage-txt" aria-live="polite"></span></div>
+      <p id="mu-err" class="mu-err" role="alert" hidden></p>
+      <audio id="mu-audio" controls preload="none"></audio>
+      <div class="vx-ctl">
+        <button type="button" id="mu-again" class="btn" disabled>${ICON.reroll}${esc(t.again)}</button>
+        <button type="button" id="mu-loop" class="btn" aria-pressed="true">${esc(t.loop)}</button>
+        <label class="mu-num">${esc(t.tempo)} <input type="number" id="mu-tempo" min="40" max="200" step="1" placeholder="${esc(t.tempoAuto)}"></label>
+        <label class="mu-num">${esc(t.seed)} <input type="number" id="mu-seed" min="1" step="1"></label>
+      </div>
+      <p id="mu-meta" class="vx-meta mu-meta"></p>
+      <div class="mu-dl">
+        <button type="button" id="mu-wav" class="btn primary" disabled>${ICON.dl}${esc(t.dlWav)}</button>
+        <button type="button" id="mu-stems" class="btn" disabled>${ICON.dl}${esc(t.dlStems)}</button>
+        <button type="button" id="mu-midi" class="btn" disabled>${ICON.dl}${esc(t.dlMidi)}</button>
+      </div>
+      <p class="ts-note">${esc(t.stemsNote)}</p>
+    </div>
+    <div class="vx-side">
+      <h2>${esc(t.tracksH)}</h2>
+      <div id="mu-tracks" class="mu-tracks"></div>
+      <p class="ts-note">${esc(t.license)}</p>
+      <p class="ts-note"><a href="${PREFIX[lang]}lab/">${esc(t.lab)}</a></p>
+    </div>
+  </div>
+  <section class="vx-cmdbox">
+    <h2>${esc(t.cmdH)}</h2>
+    <div class="vx-cmdrow"><pre id="mu-cmd" class="cmd"></pre><button type="button" class="btn mu-copy" data-copy="mu-cmd">${esc(t.copy)}</button></div>
+    <div class="vx-cmdrow"><pre id="mu-mcp" class="cmd"></pre><button type="button" class="btn mu-copy" data-copy="mu-mcp">${esc(t.copy)}</button></div>
+    <p class="ts-note">${esc(t.cmdNote)} <a href="${introUrl(lang)}#agents">${esc(u.navAgents)}</a></p>
+  </section>
+  <section class="mu-gallery">
+    <h2>${esc(t.galleryH)}</h2>
+    <p class="ts-note">${esc(t.gallerySub)} ${esc(t.mobileNote)}</p>
+    ${gallery}
+  </section>
+</main>
+<footer class="site-foot"><div class="site-foot-in"><b>SFX Brew</b><span>${esc(u.footShort)}</span><span class="site-foot-links"><a href="${PREFIX[lang]}sounds/">${esc(u.navLibrary)}</a><a href="${privacyUrl(lang)}">${esc(PRIVACY[lang].h)}</a><a href="https://github.com/2365836149-sketch/sfxbrew">GitHub</a></span></div></footer>
+<script type="application/json" id="mu-data">${jsonForHtml(data)}</script>
+<script src="/shared.js"></script>
+<script src="/musicpage.js"></script>
+${analyticsTag()}
+</body>
+</html>
+`;
+  return { file: PREFIX[lang].slice(1) + 'music/index.html', html };
 }
 
 /* ---------------- 隐私政策 ---------------- */
@@ -756,12 +856,12 @@ const missing = lib.PRESETS.filter(p => !SOUNDS[p.id]).map(p => p.id);
 if (missing.length) throw new Error('data.js 缺少这些预设的文案: ' + missing.join(', '));
 const out = [];
 LANGS.forEach(lang => {
-  out.push(searchPage(lang, null), ...usedCats().map(c => searchPage(lang, c)), labPage(lang), textSfxPage(lang), vfxPage(lang), musicRedirect(lang), privacyPage(lang), ...Object.keys(SOUNDS).map(id => soundPage(lang, id)), ...Object.keys(PACKS).map(slug => packPage(lang, slug)));
+  out.push(searchPage(lang, null), ...usedCats().map(c => searchPage(lang, c)), labPage(lang), textSfxPage(lang), vfxPage(lang), musicPage(lang), privacyPage(lang), ...Object.keys(SOUNDS).map(id => soundPage(lang, id)), ...Object.keys(PACKS).map(slug => packPage(lang, slug)));
 });
 for (const dir of ['sounds', 'packs', 'zh', 'music', 'lab', 'privacy', 'vfx']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 out.forEach(o => { lib.writeFile(path.join(ROOT, o.file), stampAssets(o.html)); });
 
-const urls = ['/', '/editor/', ...LANGS.flatMap(l => [PREFIX[l] + 'sounds/', ...usedCats().map(c => catUrl(l, c)), PREFIX[l] + 'lab/', vfxUrl(l), privacyUrl(l), ...Object.keys(SOUNDS).map(id => soundUrl(l, id)), ...Object.keys(PACKS).map(k => packUrl(l, k))]), '/llms.txt'];
+const urls = ['/', '/editor/', ...LANGS.flatMap(l => [PREFIX[l] + 'sounds/', ...usedCats().map(c => catUrl(l, c)), PREFIX[l] + 'lab/', musicUrl(l), vfxUrl(l), privacyUrl(l), ...Object.keys(SOUNDS).map(id => soundUrl(l, id)), ...Object.keys(PACKS).map(k => packUrl(l, k))]), '/llms.txt'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => '  <url><loc>' + SITE + u + '</loc><lastmod>' + TODAY + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 

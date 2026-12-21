@@ -6,16 +6,13 @@
    ==========================================================================*/
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-
 /* 离线旋律库：scripts/make-melody-bank.js 用 MusicVAE 预先采样，运行时按 seed 挑选。
-   不需要 TensorFlow、不联网、同 seed 结果可复现，浏览器也能直接用同一份 JSON。 */
-const BANK_PATH = path.join(__dirname, 'melody-bank.json');
+   不需要 TensorFlow、不联网、同 seed 结果可复现。用 require 读 JSON，官网打包（esbuild）时直接内联，浏览器也用同一份。 */
+const BANK_PATH = 'node/melody-bank.json';
 let _bank;
 function loadBank() {
   if (_bank === undefined) {
-    try { _bank = JSON.parse(fs.readFileSync(BANK_PATH, 'utf8')).melodies; } catch (_) { _bank = null; }
+    try { _bank = require('./melody-bank.json').melodies; } catch (_) { _bank = null; }
   }
   return _bank;
 }

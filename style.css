@@ -591,3 +591,30 @@ a.lab-tab:hover { border-color: var(--line-2); color: var(--ink); }
 .vx-cmdbox a { color: var(--accent); }
 @media (max-width: 640px) { .vx { padding: 24px 16px 56px; } .vx h1 { font-size: 26px; } .vx-meta { margin-left: 0; width: 100%; } }
 .vx-cmdbox .cmd { background: var(--bg); margin: 0; }
+/* ---------- /music/ 文字作曲（沿用 .vx 版式） ---------- */
+.mu-form { display: flex; gap: 10px; align-items: stretch; }
+.mu-form .btn svg { flex: none; }
+.mu-form textarea { flex: 1; min-width: 0; width: auto; height: auto; min-height: 76px; margin: 0; font: inherit; font-size: 16px; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); color: var(--ink); resize: vertical; }
+.mu-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mu-form .btn { height: auto; min-height: 48px; padding: 0 22px; }
+.mu-stage { max-width: none; }
+.mu-stage audio { width: 100%; }
+.mu-progress { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.mu-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.mu-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.mu-err { margin: 0; color: var(--danger, #b3261e); font-size: 14px; }
+.mu-num { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.mu-num input { width: 84px; height: 36px; font: inherit; font-size: 14px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mu-meta { margin: 0; }
+.mu-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.mu-tracks { display: grid; gap: 8px; }
+.mu-trk { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; }
+.mu-sel { font: inherit; font-size: 14px; height: 36px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); min-width: 0; }
+.vx-cmdbox .vx-cmdrow + .vx-cmdrow { margin-top: 8px; }
+.mu-gallery h3 { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 18px 0 8px; }
+.mu-insts { display: flex; flex-wrap: wrap; gap: 6px; }
+.mu-inst { font: inherit; font-size: 14px; min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.mu-inst:hover { border-color: var(--accent); }
+.mu-inst i { font-style: normal; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mu-inst.loading { opacity: .6; cursor: progress; }
+@media (max-width: 640px) { .mu-form { flex-direction: column; } .mu-trk { grid-template-columns: 1fr; gap: 4px; } }
