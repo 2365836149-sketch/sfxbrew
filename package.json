@@ -51,7 +51,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node node/catalog-test.js && node node/drums-test.js && node node/test.js"
+    "test": "node node/catalog-test.js && node node/prompt-test.js && node node/drums-test.js && node node/test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
