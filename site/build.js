@@ -696,7 +696,7 @@ const MUSICPAGE = {
     ph: 'e.g. rainy night detective, slow, piano and sax, no drums', gen: 'Compose', again: 'New take', styleH: 'Style', auto: 'From description', random: 'Surprise me',
     tempo: 'Tempo', tempoAuto: 'auto', seed: 'Seed', loop: 'Loop', tracksH: 'Instruments in this piece', off: 'off',
     roles: { melody: 'Melody', counter: 'Counter melody', pad: 'Pad', accomp: 'Accompaniment', bass: 'Bass', drums: 'Drums' },
-    dlWav: 'Download WAV', dlStems: 'Stems (.zip)', dlMidi: 'MIDI', stemsNote: 'Stems are one WAV per instrument, rendered to the same length, so you can rebalance them or fade layers in and out in your game.',
+    dlWav: 'Download WAV', dlStems: 'Stems (.zip)', dlMidi: 'MIDI', stemsNote: 'Stems are one WAV per instrument, rendered to the same length. The ZIP also has sfxbrew-music.json for the free sfxbrew-music player, which fades layers in by intensity and switches pieces on the bar line in your web game.', runtime: 'sfxbrew-music player (GitHub)',
     cmdH: 'Same piece from the command line or an AI agent', copy: 'Copy', copied: 'Copied', cmdNote: 'Needs sfxbrew 0.5 or later. The first run downloads the 51 MB SoundFont once.',
     galleryH: 'Instrument library', gallerySub: 'Click to hear any instrument. Sizes are what your browser downloads the first time; after that they are cached.',
     groups: { keys: 'Keys', mallets: 'Mallets and bells', guitars: 'Plucked', bass: 'Bass', strings: 'Strings', winds: 'Winds', brass: 'Brass', synth: 'Synth and choir', drums: 'Drums and percussion' },
@@ -709,7 +709,7 @@ const MUSICPAGE = {
     ph: '比如：雨夜侦探，慢一点，钢琴和萨克斯，不要鼓', gen: '作曲', again: '换一首', styleH: '风格', auto: '按描述', random: '随机来一首',
     tempo: '速度', tempoAuto: '自动', seed: '种子', loop: '循环', tracksH: '这首曲子的乐器', off: '关闭',
     roles: { melody: '主旋律', counter: '副旋律', pad: '铺底', accomp: '伴奏', bass: '贝斯', drums: '鼓' },
-    dlWav: '下载 WAV', dlStems: '分轨（.zip）', dlMidi: 'MIDI', stemsNote: '分轨是每个乐器一个 WAV，长度相同，可以在游戏里单独调音量，或者让某一层淡入淡出。',
+    dlWav: '下载 WAV', dlStems: '分轨（.zip）', dlMidi: 'MIDI', stemsNote: '分轨是每个乐器一个 WAV，长度相同。ZIP 里还有 sfxbrew-music.json，配合免费的 sfxbrew-music 播放器，网页游戏里可以按紧张程度叠加声部、在小节线上切换曲子。', runtime: 'sfxbrew-music 播放器（GitHub）',
     cmdH: '用命令行或 AI 助手生成同一首', copy: '复制', copied: '已复制', cmdNote: '需要 sfxbrew 0.5 及以上。第一次运行会下载一次 51 MB 的音色库。',
     galleryH: '乐器库', gallerySub: '点一下就能试听。大小是浏览器第一次要下载的量，之后会缓存。',
     groups: { keys: '键盘', mallets: '敲击与钟琴', guitars: '弹拨', bass: '贝斯', strings: '弦乐', winds: '木管与民族吹管', brass: '铜管', synth: '合成器与合唱', drums: '鼓组与打击乐' },
@@ -765,7 +765,7 @@ ${siteBar(lang, 'music', altPath)}
         <button type="button" id="mu-stems" class="btn" disabled>${ICON.dl}${esc(t.dlStems)}</button>
         <button type="button" id="mu-midi" class="btn" disabled>${ICON.dl}${esc(t.dlMidi)}</button>
       </div>
-      <p class="ts-note">${esc(t.stemsNote)}</p>
+      <p class="ts-note">${esc(t.stemsNote)} <a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/runtime">${esc(t.runtime)}</a></p>
     </div>
     <div class="vx-side">
       <h2>${esc(t.tracksH)}</h2>

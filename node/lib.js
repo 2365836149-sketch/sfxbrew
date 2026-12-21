@@ -126,7 +126,7 @@ async function renderMusic(mood, opt) {
   if (!opt.tracks && !opt.groove && !opt.scale && !opt.chords && !opt.prompt && !MUSIC_META[mood]) throw new Error('Unknown mood "' + mood + '". Available: ' + Object.keys(MUSIC_META).join(', '));
   if (musicEngine(mood, opt) === 'band') {
     const r = await band.renderBand(mood || 'vlogChill', opt);
-    return { bytes: r.bytes, seconds: r.seconds, seed: r.seed, bars: r.bars, stems: r.stems, tracks: r.tracks };
+    return { bytes: r.bytes, seconds: r.seconds, seed: r.seed, bars: r.bars, beat: r.beat, meter: r.meter, style: mood || 'vlogChill', stems: r.stems, tracks: r.tracks };
   }
   loadAudio();
   const seed = opt.seed == null ? newSeed() : opt.seed;
