@@ -14,10 +14,23 @@ const FULL = process.env.SFXBREW_SF2 || path.join(os.homedir(), '.sfxbrew', 'sou
 const SF = path.join(__dirname, '..', 'sf');
 const ab = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
 
+/* 循环折回：长度之后的部分加回开头；WAV 带 smpl 循环点 */
+{
+  const [a] = core.foldTail([Float32Array.from([1, 2, 3, 4, 0.5, 0.25])], 4);
+  assert.deepStrictEqual(Array.from(a), [1.5, 2.25, 3, 4]);
+  const w = new Uint8Array(core.encodeWav([new Float32Array(10), new Float32Array(10)], 44100, true));
+  assert.strictEqual(new TextDecoder().decode(w.subarray(44 + 40, 48 + 40)), 'smpl');
+}
+
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(SF, 'manifest.json'), 'utf8'));
   assert.deepStrictEqual(Object.keys(manifest.instruments).sort(), Object.keys(core.ALIASES).sort(), 'one slice per alias');
-  Object.values(manifest.instruments).forEach(i => assert.ok(fs.statSync(path.join(SF, i.file)).size === i.bytes, i.file + ' size matches manifest'));
+  Object.values(manifest.instruments).forEach(i => {
+    assert.ok(fs.statSync(path.join(SF, i.file)).size === i.bytes, i.file + ' size matches manifest');
+    if (i.bytes > 2e6) assert.ok(i.lite, i.file + ' over 2 MB has a light version');
+    if (i.lite) assert.ok(fs.statSync(path.join(SF, i.lite.file)).size === i.lite.bytes && i.lite.bytes < i.bytes * 0.6, i.lite.file + ' is much smaller');
+  });
+  assert.ok(fs.existsSync(path.join(SF, 'LICENSE.md')), 'MS Basic license notice is shipped');
   if (!fs.existsSync(FULL)) { console.log('sf-slices-test: manifest ok; skipped render compare (no ' + FULL + ')'); return; }
   await BasicSoundBank.ready;
   const full = SoundBankLoader.fromArrayBuffer(ab(fs.readFileSync(FULL)));

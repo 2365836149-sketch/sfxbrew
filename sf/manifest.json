@@ -9,7 +9,11 @@
    "preset": "Grand Piano",
    "program": 0,
    "drums": false,
-   "group": "keys"
+   "group": "keys",
+   "lite": {
+    "file": "lite/piano.sf3",
+    "bytes": 4758998
+   }
   },
   "brightPiano": {
    "file": "brightPiano.sf3",
@@ -17,7 +21,11 @@
    "preset": "Bright Grand Piano",
    "program": 1,
    "drums": false,
-   "group": "keys"
+   "group": "keys",
+   "lite": {
+    "file": "lite/brightPiano.sf3",
+    "bytes": 4731512
+   }
   },
   "epiano": {
    "file": "epiano.sf3",
@@ -241,7 +249,11 @@
    "preset": "Strings Pizzicato",
    "program": 45,
    "drums": false,
-   "group": "strings"
+   "group": "strings",
+   "lite": {
+    "file": "lite/pizzicato.sf3",
+    "bytes": 2139446
+   }
   },
   "harp": {
    "file": "harp.sf3",
@@ -265,7 +277,11 @@
    "preset": "Strings Fast",
    "program": 48,
    "drums": false,
-   "group": "strings"
+   "group": "strings",
+   "lite": {
+    "file": "lite/strings.sf3",
+    "bytes": 4579088
+   }
   },
   "slowStrings": {
    "file": "slowStrings.sf3",
@@ -273,7 +289,11 @@
    "preset": "Strings Slow",
    "program": 49,
    "drums": false,
-   "group": "strings"
+   "group": "strings",
+   "lite": {
+    "file": "lite/slowStrings.sf3",
+    "bytes": 4578776
+   }
   },
   "synthStrings": {
    "file": "synthStrings.sf3",
@@ -425,7 +445,11 @@
    "preset": "Warm Pad",
    "program": 89,
    "drums": false,
-   "group": "synth"
+   "group": "synth",
+   "lite": {
+    "file": "lite/warmPad.sf3",
+    "bytes": 1212006
+   }
   },
   "polysynth": {
    "file": "polysynth.sf3",

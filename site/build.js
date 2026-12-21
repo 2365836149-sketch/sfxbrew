@@ -701,9 +701,9 @@ const MUSICPAGE = {
     galleryH: 'Instrument library', gallerySub: 'Click to hear any instrument. Sizes are what your browser downloads the first time; after that they are cached.',
     groups: { keys: 'Keys', mallets: 'Mallets and bells', guitars: 'Plucked', bass: 'Bass', strings: 'Strings', winds: 'Winds', brass: 'Brass', synth: 'Synth and choir', drums: 'Drums and percussion' },
     stage: { compose: 'Composing', load: 'Loading instruments', render: 'Playing it through', stems: 'Rendering stems' },
-    meta: '{style} · {tempo} BPM · {sec} s · seed {seed}', error: 'Something went wrong: ', mobileNote: 'Tip: on phones, Strings and Piano are big downloads (9 to 15 MB).',
+    meta: '{style} · {tempo} BPM · {sec} s · seed {seed}', error: 'Something went wrong: ', mobileNote: 'Light instruments are switched on by default on phones.',
     license: 'Music you make here is yours to use in commercial and non-commercial games, no attribution required. Instruments come from the MuseScore MS Basic SoundFont (MIT license, copyright notice in /sf/LICENSE.md).',
-    lab: 'Want to edit notes by hand? Open the Music Lab', styles: { lofi: 'Lo-fi', synthwave: 'Synthwave', jrpg: 'JRPG town waltz', dungeon: 'Dungeon march', guochao: 'Guochao', bossanova: 'Bossa nova', cyberpunk: 'Cyberpunk combat', tavern: 'Tavern', noir: 'Noir jazz', ambientSpace: 'Space ambient', tropical: 'Tropical', wuxiaHero: 'Wuxia hero', vlogChill: 'Cozy daily', techReview: 'Tech promo', funnyMeme: 'Comedy', suspenseTalk: 'Suspense', casualPuzzle: 'Casual puzzle', gachaLobby: 'Gacha lobby' } },
+    lab: 'Want to edit notes by hand? Open the Music Lab', lite: 'Light instruments (faster on phones)', liteNote: 'Strings, piano and the warm pad load as 1 to 5 MB light versions instead of 2 to 15 MB. They sound a little different, so the command below gives the full-quality version of this piece.', styles: { lofi: 'Lo-fi', synthwave: 'Synthwave', jrpg: 'JRPG town waltz', dungeon: 'Dungeon march', guochao: 'Guochao', bossanova: 'Bossa nova', cyberpunk: 'Cyberpunk combat', tavern: 'Tavern', noir: 'Noir jazz', ambientSpace: 'Space ambient', tropical: 'Tropical', wuxiaHero: 'Wuxia hero', vlogChill: 'Cozy daily', techReview: 'Tech promo', funnyMeme: 'Comedy', suspenseTalk: 'Suspense', casualPuzzle: 'Casual puzzle', gachaLobby: 'Gacha lobby' } },
   zh: { title: '免费游戏配乐生成器：一句话写曲，下载 WAV、分轨和 MIDI | SFX Brew', metaDesc: '用一句话描述游戏场景，生成完整编曲，由 71 种真实采样乐器在你的浏览器里演奏。可下载循环 WAV、分轨和 MIDI。可免费商用，不用注册。',
     h: '一句话写游戏配乐', sub: '描述场景、选一个风格，或者两样都给。编曲和演奏都在你的浏览器里完成，不上传任何东西；同一个种子永远得到同一首曲子。',
     ph: '比如：雨夜侦探，慢一点，钢琴和萨克斯，不要鼓', gen: '作曲', again: '换一首', styleH: '风格', auto: '按描述', random: '随机来一首',
@@ -714,22 +714,23 @@ const MUSICPAGE = {
     galleryH: '乐器库', gallerySub: '点一下就能试听。大小是浏览器第一次要下载的量，之后会缓存。',
     groups: { keys: '键盘', mallets: '敲击与钟琴', guitars: '弹拨', bass: '贝斯', strings: '弦乐', winds: '木管与民族吹管', brass: '铜管', synth: '合成器与合唱', drums: '鼓组与打击乐' },
     stage: { compose: '正在编曲', load: '正在加载乐器', render: '正在演奏', stems: '正在渲染分轨' },
-    meta: '{style} · {tempo} BPM · {sec} 秒 · 种子 {seed}', error: '出错了：', mobileNote: '提示：手机上弦乐和钢琴比较大（9 到 15 MB）。',
+    meta: '{style} · {tempo} BPM · {sec} 秒 · 种子 {seed}', error: '出错了：', mobileNote: '手机上默认使用轻量乐器。',
     license: '在这里生成的音乐可以免费用于商业和非商业游戏，无需署名。乐器来自 MuseScore 的 MS Basic 音色库（MIT 许可，版权声明见 /sf/LICENSE.md）。',
-    lab: '想手动改音符？打开配乐实验室', styles: { lofi: 'Lo-fi', synthwave: '合成器浪潮', jrpg: 'JRPG 城镇圆舞曲', dungeon: '地牢进行曲', guochao: '国潮', bossanova: '巴萨诺瓦', cyberpunk: '赛博战斗', tavern: '酒馆', noir: '黑色爵士', ambientSpace: '太空氛围', tropical: '热带', wuxiaHero: '武侠江湖', vlogChill: '治愈日常', techReview: '科技宣传', funnyMeme: '搞笑', suspenseTalk: '悬疑', casualPuzzle: '休闲消除', gachaLobby: '抽卡大厅' } }
+    lab: '想手动改音符？打开配乐实验室', lite: '轻量乐器（手机加载更快）', liteNote: '弦乐、钢琴和温暖铺底改用 1 到 5 MB 的轻量版，而不是 2 到 15 MB。声音略有不同，所以下面的命令生成的是这首曲子的完整音质版本。', styles: { lofi: 'Lo-fi', synthwave: '合成器浪潮', jrpg: 'JRPG 城镇圆舞曲', dungeon: '地牢进行曲', guochao: '国潮', bossanova: '巴萨诺瓦', cyberpunk: '赛博战斗', tavern: '酒馆', noir: '黑色爵士', ambientSpace: '太空氛围', tropical: '热带', wuxiaHero: '武侠江湖', vlogChill: '治愈日常', techReview: '科技宣传', funnyMeme: '搞笑', suspenseTalk: '悬疑', casualPuzzle: '休闲消除', gachaLobby: '抽卡大厅' } }
 };
 const SF_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'sf', 'manifest.json'), 'utf8'));
 const INST_NAMES = require('./instruments.js');
+const kbText = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
 function musicPage(lang) {
   const t = MUSICPAGE[lang], u = UI[lang];
   const urlPath = musicUrl(lang), altPath = musicUrl(other(lang));
   const styles = Object.keys(band.STYLES);
   const insts = {};
-  Object.entries(SF_MANIFEST.instruments).forEach(([k, v]) => { insts[k] = { kb: Math.round(v.bytes / 1024), group: v.group, drums: v.drums, program: v.program, name: (INST_NAMES[k] || {})[lang] || k }; });
-  const data = { lang, i18n: { meta: t.meta, copied: t.copied, stage: t.stage, error: t.error, roles: t.roles, off: t.off, tempoAuto: t.tempoAuto }, styles: t.styles, groups: t.groups, insts, worker: stampAssets('src="/musicworker.js"').slice(5, -1) };
+  Object.entries(SF_MANIFEST.instruments).forEach(([k, v]) => { insts[k] = { kb: Math.round(v.bytes / 1024), liteKb: v.lite ? Math.round(v.lite.bytes / 1024) : undefined, group: v.group, drums: v.drums, program: v.program, name: (INST_NAMES[k] || {})[lang] || k }; });
+  const data = { lang, i18n: { meta: t.meta, copied: t.copied, stage: t.stage, error: t.error, roles: t.roles, off: t.off, tempoAuto: t.tempoAuto, liteNote: t.liteNote }, styles: t.styles, groups: t.groups, insts, worker: stampAssets('src="/musicworker.js"').slice(5, -1) };
   const chip = (v, label) => `<button type="button" class="vx-opt" data-style="${v}" aria-pressed="false">${esc(label)}</button>`;
   const gallery = Object.keys(t.groups).map(g => `<div class="mu-grp"><h3>${esc(t.groups[g])}</h3><div class="mu-insts">` +
-    Object.entries(insts).filter(([, v]) => v.group === g).map(([k, v]) => `<button type="button" class="mu-inst" data-inst="${k}">${PLAY_SVG}<span>${esc(v.name)}</span><i>${v.kb >= 1024 ? (v.kb / 1024).toFixed(1) + ' MB' : v.kb + ' KB'}</i></button>`).join('') + '</div></div>').join('');
+    Object.entries(insts).filter(([, v]) => v.group === g).map(([k, v]) => `<button type="button" class="mu-inst" data-inst="${k}">${PLAY_SVG}<span>${esc(v.name)}</span><i data-kb="${v.kb}"${v.liteKb ? ' data-lite-kb="' + v.liteKb + '"' : ''}>${kbText(v.kb)}</i></button>`).join('') + '</div></div>').join('');
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SFX Brew ' + t.h, url: SITE + urlPath, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: t.metaDesc, inLanguage: HTML_LANG[lang] };
   const html = `<!doctype html>
 <html lang="${HTML_LANG[lang]}">
@@ -768,6 +769,7 @@ ${siteBar(lang, 'music', altPath)}
       <p class="ts-note">${esc(t.stemsNote)} <a href="https://github.com/2365836149-sketch/sfxbrew/tree/main/runtime">${esc(t.runtime)}</a></p>
     </div>
     <div class="vx-side">
+      <label class="vx-chk"><input type="checkbox" id="mu-lite"> ${esc(t.lite)}</label>
       <h2>${esc(t.tracksH)}</h2>
       <div id="mu-tracks" class="mu-tracks"></div>
       <p class="ts-note">${esc(t.license)}</p>
@@ -778,6 +780,7 @@ ${siteBar(lang, 'music', altPath)}
     <h2>${esc(t.cmdH)}</h2>
     <div class="vx-cmdrow"><pre id="mu-cmd" class="cmd"></pre><button type="button" class="btn mu-copy" data-copy="mu-cmd">${esc(t.copy)}</button></div>
     <div class="vx-cmdrow"><pre id="mu-mcp" class="cmd"></pre><button type="button" class="btn mu-copy" data-copy="mu-mcp">${esc(t.copy)}</button></div>
+    <p id="mu-lite-note" class="ts-note" hidden>${esc(t.liteNote)}</p>
     <p class="ts-note">${esc(t.cmdNote)} <a href="${introUrl(lang)}#agents">${esc(u.navAgents)}</a></p>
   </section>
   <section class="mu-gallery">

@@ -10,7 +10,9 @@
   const T = D.i18n, X = window.SFXB;
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const ROLES = ['melody', 'counter', 'pad', 'accomp', 'bass', 'drums'];
-  const st = { prompt: '', style: '', seed: 0, tempo: 0, inst: {} };
+  const st = { prompt: '', style: '', seed: 0, tempo: 0, inst: {}, lite: false };
+  /* 手机、省流量模式默认用轻量乐器 */
+  try { st.lite = matchMedia('(max-width: 760px), (pointer: coarse)').matches || !!(navigator.connection && navigator.connection.saveData); } catch (e) { /* ignore */ }
   let last = null, busy = false, audioUrl = null, nextId = 1;
   const pending = new Map();
 
@@ -34,6 +36,7 @@
     if (u.get('p')) st.prompt = u.get('p').slice(0, 300);
     if (u.get('style') && (D.styles[u.get('style')] || u.get('style') === 'random')) st.style = u.get('style');
     if (+u.get('seed') > 0) st.seed = Math.floor(+u.get('seed'));
+    if (u.get('lite') === '1' || u.get('lite') === '0') st.lite = u.get('lite') === '1';
     if (+u.get('tempo') >= 40 && +u.get('tempo') <= 200) st.tempo = Math.round(+u.get('tempo'));
     (u.get('inst') || '').split(',').forEach(kv => {
       const [r, v] = kv.split(':');
@@ -46,6 +49,7 @@
     if (st.style) u.set('style', st.style);
     if (st.seed) u.set('seed', st.seed);
     if (st.tempo) u.set('tempo', st.tempo);
+    if (st.lite) u.set('lite', '1');
     const inst = instList();
     if (inst) u.set('inst', inst.replace(/=/g, ':'));
     try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '')); } catch (e) { /* ignore */ }
@@ -55,7 +59,7 @@
   /* ---------- 请求 ---------- */
   function request(stems) {
     const instruments = Object.keys(st.inst).length ? Object.assign({}, st.inst) : undefined;
-    return { prompt: st.prompt || undefined, style: st.style || (st.prompt ? '' : 'random'), seed: st.seed, tempo: st.tempo || undefined, instruments, stems: !!stems };
+    return { prompt: st.prompt || undefined, style: st.style || (st.prompt ? '' : 'random'), seed: st.seed, tempo: st.tempo || undefined, instruments, stems: !!stems, lite: st.lite };
   }
   function progress(m) {
     $('#mu-progress').hidden = false;
@@ -213,7 +217,7 @@
     if (b.classList.contains('loading')) return;
     b.classList.add('loading');
     try {
-      const r = await call({ type: 'preview', instrument: b.dataset.inst });
+      const r = await call({ type: 'preview', instrument: b.dataset.inst, lite: st.lite });
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = URL.createObjectURL(new Blob([r.wav], { type: 'audio/wav' }));
       preview.src = previewUrl;
@@ -244,6 +248,15 @@
   $('#mu-tempo').addEventListener('change', e => { const v = Math.round(+e.target.value); st.tempo = v >= 40 && v <= 200 ? v : 0; e.target.value = st.tempo || ''; if (last) generate(); else cmd(); });
   $('#mu-seed').addEventListener('change', e => { const v = Math.floor(+e.target.value); st.seed = v > 0 ? v : 0; if (last && st.seed) generate(); else cmd(); });
 
+  /* 轻量乐器开关：乐器库里显示对应的下载大小，命令行那栏提示音质不同 */
+  const kbText = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+  function paintLite() {
+    $('#mu-lite').checked = st.lite;
+    $('#mu-lite-note').hidden = !st.lite;
+    $$('.mu-inst i[data-kb]').forEach(i => { i.textContent = kbText(+(st.lite && i.dataset.liteKb ? i.dataset.liteKb : i.dataset.kb)); });
+  }
+  $('#mu-lite').addEventListener('change', e => { st.lite = e.target.checked; paintLite(); writeUrl(); if (last) generate(); });
+  paintLite();
   $('#mu-prompt').value = st.prompt;
   $('#mu-tempo').value = st.tempo || '';
   if (st.seed) $('#mu-seed').value = st.seed;
